@@ -1,0 +1,17 @@
+{
+  "name": "clip-euy-studio",
+  "version": "1.0.0",
+  "description": "Clip Euy!: Multi-Platform Media & AI Shorts Web Studio",
+  "scripts": {
+    "dev": "python -m clip_euy",
+    "start": "python -m uvicorn clip_euy.app:app --host 127.0.0.1 --port 8000",
+    "server": "python -m uvicorn clip_euy.app:app --host localhost --port 8000 --reload"
+  },
+  "keywords": [
+    "clip_euy",
+    "youtube-downloader",
+    "ai-clipper"
+  ],
+  "author": "Jacky284",
+  "license": "AGPL-3.0-or-later"
+}

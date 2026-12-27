@@ -1,0 +1,25 @@
+# Pinned so an install gets reviewed versions; Dependabot proposes upgrades with CI.
+# yt-dlp stays a floor because sites change and an old release stops working.
+fastapi==0.162.2
+uvicorn==0.54.0
+python-multipart==0.0.37
+python-dotenv==1.2.4
+pydantic==2.14.3
+# The [socks] extra (PySocks) lets a socks5h:// LUNA_PROXY work for previews and captions.
+requests[socks]==2.34.2
+# Chrome TLS + HTTP/2 for multi-connection YouTube range downloads and TikTok impersonation.
+curl-cffi==0.15.0
+google-genai==3.0.0
+openai==3.45.0
+# The [default] extra brings the yt-dlp-ejs solver release that matches each yt-dlp release.
+# Pinning yt-dlp-ejs here breaks as soon as yt-dlp moves past it, because every yt-dlp
+# release requires one exact solver version.
+# YouTube formats need its JS challenge solved: the solver scripts plus a JS runtime.
+# Without them yt-dlp reports "No video formats found".
+yt-dlp[default]>=2026.10.26
+deno==2.9.8
+# YouTube subtitle listing for the transcript check; imported lazily where needed.
+youtube-transcript-api==1.2.5
+opencv-python-headless==5.0.0.93
+pillow==13.0.0
+static-ffmpeg==3.0
