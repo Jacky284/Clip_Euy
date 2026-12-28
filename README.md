@@ -92,7 +92,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 | You see | What to do |
 | --- | --- |
 | `start.bat` is not recognized | PowerShell does not run files from the current folder. Type `.\start.bat`, or double-click the file. |
-| `Luna is not installed yet. Run install.ps1 first.` | This folder has no `.venv` yet. Run the install command above in the same folder. |
+| `Clip Euy! is not installed yet. Run install.ps1 first.` | This folder has no `.venv` yet. Run the install command above in the same folder. |
 | `running scripts is disabled on this system` | Use the `powershell -ExecutionPolicy Bypass -File .\install.ps1` form. |
 
 On macOS and Linux:

@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
-  echo Luna is not installed yet. Run install.ps1 first.
+  echo Clip Euy! is not installed yet. Run install.ps1 first.
   pause
   exit /b 1
 )
