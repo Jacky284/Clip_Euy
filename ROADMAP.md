@@ -4,7 +4,7 @@ Release status, planned work, and release history for **Clip Euy!**. See [README
 
 ## Current release
 
-Latest version: [v1.0.0](https://github.com/Jacky284/Clip_Euy/releases/tag/v1.0.0) (local media downloader, TikTok Optimizer, Full Video Studio, and AI Short Clips workspace with Moonlit Night & Origami Day themes). See the [release notes](https://github.com/Jacky284/Clip_Euy/releases/tag/v1.0.0) for changes.
+Latest version: [v1.0.0](https://github.com/Jacky284/Clip_Euy/releases/tag/v1.0.0) (local media downloader, TikTok Optimizer, Full Video Studio, and AI Short Clips workspace with 4 subtitle styles and Moonlit Night & Origami Day themes). See the [release notes](https://github.com/Jacky284/Clip_Euy/releases/tag/v1.0.0) for changes.
 
 ## Planned
 
