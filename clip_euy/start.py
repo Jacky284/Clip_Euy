@@ -115,7 +115,7 @@ def run_supervised_server(port: int, url: str, *, no_browser: bool = False) -> i
             return 0
 
         if rc == RESTART_EXIT_CODE:
-            print(f"[Luna] Update applied — restarting server on {url}...", flush=True)
+            print(f"[Clip Euy!] Update applied — restarting server on {url}...", flush=True)
             _wait_for_port_release(port)
             continue
 
@@ -134,7 +134,7 @@ def main() -> int:
     url = f"http://localhost:{port}"
     no_browser = os.getenv("LUNA_NO_BROWSER", "").strip() == "1"
     if running:
-        print(f"Luna is already running at {url}")
+        print(f"Clip Euy! is already running at {url}")
         if not no_browser:
             webbrowser.open(url)
         return 0

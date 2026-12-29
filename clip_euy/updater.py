@@ -458,7 +458,7 @@ def _apply_archive_update(
 ) -> None:
     ref_kind = "tags" if is_tag else "heads"
     archive_url = f"{repo_url.rstrip('/')}/archive/refs/{ref_kind}/{ref}.zip"
-    label = f"Luna {ref}" if is_tag else "latest update"
+    label = f"Clip Euy! {ref}" if is_tag else "latest update"
     root = Path(base_dir)
     with tempfile.TemporaryDirectory(prefix="luna_update_") as tmp:
         zip_path = Path(tmp) / "luna-update.zip"
@@ -557,7 +557,7 @@ def apply_update(
 
     _, install_mode = get_local_version(base_dir)
     if on_stage:
-        on_stage("downloading", f"Downloading Luna {clean_tag}..." if clean_tag else "Downloading latest update...")
+        on_stage("downloading", f"Downloading Clip Euy! {clean_tag}..." if clean_tag else "Downloading latest update...")
 
     if install_mode == "git":
         status = _run_git(base_dir, "status", "--porcelain", "--untracked-files=no", timeout=15.0)
@@ -573,7 +573,7 @@ def apply_update(
                     err = (fetch.stderr or fetch.stdout or "").strip()[-400:]
                     raise RuntimeError(f"Git tag fetch failed: {err or 'fetch --tags returned non-zero'}")
                 if on_stage:
-                    on_stage("applying", f"Applying Luna {clean_tag}...")
+                    on_stage("applying", f"Applying Clip Euy! {clean_tag}...")
                 merge = _run_git(base_dir, "merge", "--ff-only", clean_tag, timeout=30.0)
                 if merge.returncode != 0:
                     err = (merge.stderr or merge.stdout or "").strip()[-400:]
@@ -631,7 +631,7 @@ def schedule_server_restart(base_dir: str, delay_sec: float = 1.4) -> None:
         def _exit_for_supervisor() -> None:
             import time as _time
             _time.sleep(max(0.4, delay_sec))
-            print(f"[updater] Update applied. Restarting Luna in place (pid={pid}, port={port})...", flush=True)
+            print(f"[updater] Update applied. Restarting Clip Euy! in place (pid={pid}, port={port})...", flush=True)
             os._exit(RESTART_EXIT_CODE)
 
         import threading
@@ -672,7 +672,7 @@ def schedule_server_restart(base_dir: str, delay_sec: float = 1.4) -> None:
     def _exit_soon() -> None:
         import time as _time
         _time.sleep(max(0.4, delay_sec))
-        print(f"[updater] Restarting Luna (pid={pid}, port={port})...", flush=True)
+        print(f"[updater] Restarting Clip Euy! (pid={pid}, port={port})...", flush=True)
         os._exit(0)
 
     import threading
