@@ -154,8 +154,8 @@ You can also update from a terminal by re-running the install command above, or 
 | Interface & Settings | None | Moonlit Night (Dark) and Blue-White Origami Sky (Light) themes with quick toggle, Side Navigation (default drawer with Recent Workspaces) or Top Pill Bar, and Settings modal with Media Storage breakdown & in-app Updates |
 | Local Whisper transcription | None for transcription | Install `requirements-whisper.txt` and set `LOCAL_TRANSCRIBE_PROVIDER=whisper`. Choose Auto, CPU or GPU (CUDA) in **Settings > AI Providers > Local Whisper device** |
 | Kick clips and VODs | None for download | Paste a Kick link in Studio to save a clip or VOD as MP4 or MP3, or a `kick.com/<channel>/videos/<id>` link in AI Clipper to cut it into short clips. Kick has no captions, so AI Clipper needs a speech-to-text provider or local Whisper. If your ISP blocks Kick, set a network proxy or use a VPN |
-| Livestream signals | None | For finished YouTube streams and Kick VODs, AI clips also use the chat replay (spikes, laughter, superchats, donation bots) and donations read out loud. Regular uploads are not affected. Install `requirements-signals.txt` to also read on-screen donation alerts, or set `LUNA_STREAM_SIGNALS=off` to disable |
-| Network proxy | None | Optional. Set an `http://`, `https://` or `socks5h://` proxy in **Settings > Media Storage > Network Proxy** (`LUNA_PROXY`) when your ISP blocks a site. It covers downloads, captions and previews, not AI provider calls. SOCKS proxies download the whole video instead of Fast Partial sections |
+| Livestream signals | None | For finished YouTube streams and Kick VODs, AI clips also use the chat replay (spikes, laughter, superchats, donation bots) and donations read out loud. Regular uploads are not affected. Install `requirements-signals.txt` to also read on-screen donation alerts, or set `CLIP_EUY_STREAM_SIGNALS=off` to disable |
+| Network proxy | None | Optional. Set an `http://`, `https://` or `socks5h://` proxy in **Settings > Media Storage > Network Proxy** (`CLIP_EUY_PROXY`) when your ISP blocks a site. It covers downloads, captions and previews, not AI provider calls. SOCKS proxies download the whole video instead of Fast Partial sections |
 | Cookies for restricted videos | None | Optional upload in Settings for age- or login-gated sources (`cookies.txt`) |
 
 API keys are optional even for AI Short Clips thanks to local highlight scoring (no AI API keys required) and YouTube caption extraction. Add cloud keys in **Settings > AI Providers** only when you want LLM ranking or cloud transcription (`OpenAI-compatible` auto-loads available chat models from any base URL; Gemini includes adaptive 40k-100k windows, free-tier RPM pacing, and 30-day Stage 1 disk resume caching for long VODs); only the audio or transcript needed for clipping is sent to your chosen provider, and you should never commit `.env` or `cookies.txt`.
@@ -165,7 +165,7 @@ API keys are optional even for AI Short Clips thanks to local highlight scoring 
 `clip_euy/mcp_server.py` lets an MCP client such as Claude Code start clip jobs, follow progress, and collect the rendered clips. Install `requirements-mcp.txt`, then register it:
 
 ```bash
-claude mcp add clip_euy -e LUNA_URL=http://127.0.0.1:8000 -- /path/to/clip_euy/.venv/bin/python /path/to/clip_euy/clip_euy/mcp_server.py
+claude mcp add clip_euy -e CLIP_EUY_URL=http://127.0.0.1:8000 -- /path/to/clip_euy/.venv/bin/python /path/to/clip_euy/clip_euy/mcp_server.py
 ```
 
 See [MCP.md](MCP.md) for the tools, running Clip Euy! on another machine, and a simulated session.
@@ -192,9 +192,9 @@ python -m unittest discover -v
 
 Clip Euy! collects zero telemetry and binds to `127.0.0.1` by default, with `Host` header allowlisting (anti DNS rebinding), cross-origin CSRF rejection, SSRF URL filtering, masked API keys, and Zip Slip checks on updates (covered by `tests/test_security.py`). API keys and `cookies.txt` are optional and stay local on your machine.
 
-Because Clip Euy! has no built-in authentication and its API can change settings and manage Workspace files, keep it on `127.0.0.1`. If you host it remotely, put an authenticating reverse proxy in front of it and add the proxy hostname to `LUNA_ALLOWED_HOSTS` in `.env`. Run a single process, because job state is held in memory. See [SECURITY.md](SECURITY.md) for the full threat model, outbound connections list, and vulnerability reporting.
+Because Clip Euy! has no built-in authentication and its API can change settings and manage Workspace files, keep it on `127.0.0.1`. If you host it remotely, put an authenticating reverse proxy in front of it and add the proxy hostname to `CLIP_EUY_ALLOWED_HOSTS` in `.env`. Run a single process, because job state is held in memory. See [SECURITY.md](SECURITY.md) for the full threat model, outbound connections list, and vulnerability reporting.
 
-Without Docker, launch with `.\start.bat`, `./start.sh`, or `npm start`. With Docker, pushing a `v*` tag publishes `ghcr.io/jacky284/clip_euy` (amd64 only); run it with `LUNA_IMAGE=ghcr.io/jacky284/clip_euy:<tag> docker compose up -d --no-build` after creating the host mounts above.
+Without Docker, launch with `.\start.bat`, `./start.sh`, or `npm start`. With Docker, pushing a `v*` tag publishes `ghcr.io/jacky284/clip_euy` (amd64 only); run it with `CLIP_EUY_IMAGE=ghcr.io/jacky284/clip_euy:<tag> docker compose up -d --no-build` after creating the host mounts above.
 
 ## FAQ
 
@@ -208,7 +208,7 @@ Fresh setups support zero-API local clipping out of the box (no cloud AI keys re
 Temporary downloads go to `output/`. Workspace uses `MEDIA_STORAGE_DIR` when set, defaulting to `D:\Clip-Media` on Windows and `output/` on macOS and Linux.
 
 **What if port 8000 is already in use?**
-Clip Euy! picks the next free port and prints it. Set `LUNA_PORT` if you want to pin a specific port.
+Clip Euy! picks the next free port and prints it. Set `CLIP_EUY_PORT` if you want to pin a specific port.
 
 **What about cookies and copyright?**
 Cookies are optional and sensitive, so never share or commit `cookies.txt`. Platform changes can affect `yt-dlp`, and you are responsible for having the rights to any videos you download, cut, and publish.

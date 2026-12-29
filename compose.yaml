@@ -1,6 +1,6 @@
 services:
   luna:
-    image: ${LUNA_IMAGE:-luna:local}
+    image: ${CLIP_EUY_IMAGE:-${LUNA_IMAGE:-clip-euy:local}}
     build: .
     init: true
     restart: unless-stopped

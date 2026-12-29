@@ -146,6 +146,34 @@ class TestCookieFallbackAndErrors(unittest.TestCase):
         self.assertIn("without cookies", bot_msg.lower())
         self.assertIn("Settings > System Status", bot_msg)
 
+    def test_members_only_error_detection_and_ansi_stripping(self):
+        members_err = RuntimeError(
+            "\x1b[0;31mERROR:\x1b[0m [youtube] 0DI_e8VH6yY: Join this channel to get access "
+            "to members-only content like this video, and other exclusive perks."
+        )
+        self.assertTrue(cookies.is_members_only_error(members_err))
+        self.assertFalse(cookies.is_cookie_retryable_youtube_error(members_err))
+
+        msg_empty = app_module.friendly_error_message(members_err, cookie_info={"status": "empty"})
+        msg_no_login = app_module.friendly_error_message(members_err, cookie_info={"status": "no_youtube_login"})
+        msg_expired = app_module.friendly_error_message(members_err, cookie_info={"status": "expired"})
+        msg_ready = app_module.friendly_error_message(members_err, cookie_info={"status": "ready"})
+
+        for msg in (msg_empty, msg_no_login, msg_expired, msg_ready):
+            self.assertIn("members only", msg.lower())
+            self.assertIn("Settings > System Status", msg)
+            self.assertNotIn("\x1b", msg)
+            self.assertNotIn("[0;31m", msg)
+
+        self.assertIn("no signed-in YouTube session", msg_no_login)
+        self.assertIn("expired", msg_expired.lower())
+        self.assertIn("membership access", msg_ready.lower())
+
+        ansi_generic = RuntimeError("\x1b[0;31mERROR:\x1b[0m Something unexpected happened")
+        cleaned = app_module.friendly_error_message(ansi_generic)
+        self.assertEqual(cleaned, "ERROR: Something unexpected happened")
+        self.assertTrue(app_module.get_ytdl_base_opts().get("no_color"))
+
     def test_api_info_youtube_cookie_error_does_not_claim_instagram_expired(self):
         client = TestClient(app_module.app)
         ydl_ctx = MagicMock()

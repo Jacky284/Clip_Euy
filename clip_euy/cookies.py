@@ -147,15 +147,26 @@ def is_age_restricted_error(exc: BaseException) -> bool:
     )
 
 
+def is_members_only_error(exc: BaseException) -> bool:
+    """Return True when yt-dlp rejected the video as channel members-only."""
+    text = str(exc).lower()
+    return any(
+        marker in text
+        for marker in (
+            "members-only",
+            "join this channel",
+            "available to this channel's members",
+        )
+    )
+
+
 def is_cookie_retryable_youtube_error(exc: BaseException) -> bool:
     """Return True when a failing YouTube request with cookies should retry without cookies."""
     text = str(exc).lower()
-    if is_age_restricted_error(exc) or any(
+    if is_age_restricted_error(exc) or is_members_only_error(exc) or any(
         hard_block in text
         for hard_block in (
             "private video",
-            "members-only",
-            "join this channel",
             "livestream",
             "live event will begin",
             "premieres in",

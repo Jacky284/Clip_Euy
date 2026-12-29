@@ -123,7 +123,7 @@ def run_supervised_server(port: int, url: str, *, no_browser: bool = False) -> i
 
 
 def main() -> int:
-    raw = os.getenv("LUNA_PORT", "").strip()
+    raw = (os.getenv("CLIP_EUY_PORT") or os.getenv("LUNA_PORT", "")).strip()
     try:
         requested = int(raw) if raw else DEFAULT_PORT
     except ValueError:

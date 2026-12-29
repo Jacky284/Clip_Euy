@@ -146,6 +146,7 @@ YTDLP_DOWNLOAD_TUNING = {
     "retries": 5,
     "fragment_retries": 5,
     "concurrent_fragment_downloads": 4,
+    "no_color": True,
 }
 
 # Prevent FFmpeg HTTP soft-seek from draining gigabytes on ranged partial downloads

@@ -326,7 +326,7 @@ def normalize_proxy_url(value: Optional[str]) -> Optional[str]:
 
 def network_proxy() -> str:
     """Proxy URL from LUNA_PROXY, or "" for a direct connection."""
-    return normalize_proxy_url(os.getenv("LUNA_PROXY", "")) or ""
+    return normalize_proxy_url(os.getenv("CLIP_EUY_PROXY") or os.getenv("LUNA_PROXY", "")) or ""
 
 
 def requests_proxies() -> Optional[Dict[str, str]]:
@@ -358,7 +358,7 @@ def _env_enabled(name: str) -> bool:
 
 def stream_signals_enabled() -> bool:
     """Chat replay and donation signals for finished livestreams (LUNA_STREAM_SIGNALS=off disables them)."""
-    return _env_enabled("LUNA_STREAM_SIGNALS")
+    return _env_enabled("CLIP_EUY_STREAM_SIGNALS") if os.getenv("CLIP_EUY_STREAM_SIGNALS") is not None else _env_enabled("LUNA_STREAM_SIGNALS")
 
 
 def mediashare_ocr_enabled() -> bool:

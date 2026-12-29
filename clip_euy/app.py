@@ -105,6 +105,7 @@ from .clipper.highlights import clean_caption
 from .cookies import (
     inspect_cookies_file,
     is_age_restricted_error,
+    is_members_only_error,
     run_ydl_with_cookie_fallback,
     youtube_cookie_file,
 )
@@ -199,7 +200,7 @@ app = FastAPI(
 
 def allowed_hosts() -> List[str]:
     """Host headers Luna answers to. Anything else is rejected, which blocks DNS rebinding."""
-    extra = [h.strip() for h in os.getenv("LUNA_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    extra = [h.strip() for h in (os.getenv("CLIP_EUY_ALLOWED_HOSTS") or os.getenv("LUNA_ALLOWED_HOSTS", "")).split(",") if h.strip()]
     return ["localhost", "127.0.0.1", "[::1]", *extra]
 
 
@@ -491,6 +492,74 @@ _NETWORK_ERROR_HINTS = (
 )
 
 
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+
+_COOKIE_ERROR_MESSAGES = {
+    "age_restricted": {
+        "no_youtube_login": (
+            "This YouTube video is age-restricted (18+). Your cookies.txt has no "
+            "signed-in YouTube session; export cookies while logged into YouTube and "
+            "upload in Settings > System Status."
+        ),
+        "expired": (
+            "This YouTube video is age-restricted (18+), and your YouTube login "
+            "cookies have expired. Export fresh cookies while logged in and upload in "
+            "Settings > System Status."
+        ),
+        "ready": (
+            "This YouTube video is age-restricted (18+), and YouTube rejected the "
+            "current cookies.txt session. Re-export fresh cookies from a logged-in, "
+            "age-verified account in Settings > System Status."
+        ),
+        "default": (
+            "This YouTube video is age-restricted (18+). Export valid Netscape cookies "
+            "while logged into an age-verified YouTube account and upload in Settings > "
+            "System Status."
+        ),
+    },
+    "members_only": {
+        "no_youtube_login": (
+            "This YouTube video is for channel members only. Your cookies.txt has no "
+            "signed-in YouTube session; export cookies from a YouTube account with an "
+            "active membership on this channel and upload in Settings > System Status."
+        ),
+        "expired": (
+            "This YouTube video is for channel members only, and your YouTube login "
+            "cookies have expired. Export fresh cookies from a member account while "
+            "logged in and upload in Settings > System Status."
+        ),
+        "ready": (
+            "This YouTube video is for channel members only, and the current "
+            "cookies.txt session does not have membership access (or has gone stale). "
+            "Make sure the account is a member of this channel and re-export fresh "
+            "cookies in Settings > System Status."
+        ),
+        "default": (
+            "This YouTube video is for channel members only. If you are a member of "
+            "this channel, export valid Netscape cookies while logged into YouTube "
+            "and upload in Settings > System Status."
+        ),
+    },
+}
+
+
+def _strip_ansi(text: str) -> str:
+    """Remove terminal ANSI escape sequences so error text renders cleanly in the UI."""
+    return _ANSI_ESCAPE_RE.sub("", text)
+
+
+def _cookie_gated_error_message(
+    kind: str,
+    cookie_info: Optional[Dict[str, Any]] = None,
+) -> str:
+    info = cookie_info if cookie_info is not None else inspect_cookies_file(
+        os.path.join(BASE_DIR, "cookies.txt")
+    )
+    status = str(info.get("status") or "empty")
+    variants = _COOKIE_ERROR_MESSAGES[kind]
+    return variants.get(status, variants["default"])
+
+
 def friendly_error_message(
     exc: BaseException,
     cookie_info: Optional[Dict[str, Any]] = None,
@@ -500,7 +569,7 @@ def friendly_error_message(
     yt-dlp reports things like "[Errno 2] No such file or directory: ...part-Frag7"
     when the network drops mid-fragment; the raw text tells the user nothing.
     """
-    raw = str(exc).strip()
+    raw = _strip_ansi(str(exc)).strip()
     if isinstance(exc, ActiveLivestreamError):
         return raw
     text = raw.lower()
@@ -512,33 +581,9 @@ def friendly_error_message(
     if any(hint in text for hint in _NETWORK_ERROR_HINTS):
         return "The download was interrupted. Check your internet connection and try again."
     if is_age_restricted_error(exc):
-        info = cookie_info if cookie_info is not None else inspect_cookies_file(
-            os.path.join(BASE_DIR, "cookies.txt")
-        )
-        status = str(info.get("status") or "empty")
-        if status == "no_youtube_login":
-            return (
-                "This YouTube video is age-restricted (18+). Your cookies.txt has no "
-                "signed-in YouTube session; export cookies while logged into YouTube and "
-                "upload in Settings > System Status."
-            )
-        if status == "expired":
-            return (
-                "This YouTube video is age-restricted (18+), and your YouTube login "
-                "cookies have expired. Export fresh cookies while logged in and upload in "
-                "Settings > System Status."
-            )
-        if status == "ready":
-            return (
-                "This YouTube video is age-restricted (18+), and YouTube rejected the "
-                "current cookies.txt session. Re-export fresh cookies from a logged-in, "
-                "age-verified account in Settings > System Status."
-            )
-        return (
-            "This YouTube video is age-restricted (18+). Export valid Netscape cookies "
-            "while logged into an age-verified YouTube account and upload in Settings > "
-            "System Status."
-        )
+        return _cookie_gated_error_message("age_restricted", cookie_info)
+    if is_members_only_error(exc):
+        return _cookie_gated_error_message("members_only", cookie_info)
     if "sign in to confirm" in text or "not a bot" in text or ("cookies" in text and "sign" in text):
         return (
             "YouTube requested sign-in verification for this request. Normal public videos "
@@ -3313,7 +3358,7 @@ def _worker_process(job_id: str, req: ProcessRequest):
             message = friendly_error_message(e)
             jobs[job_id]["status"] = "failed"
             jobs[job_id]["error"] = message
-            jobs[job_id]["error_detail"] = str(e)
+            jobs[job_id]["error_detail"] = _strip_ansi(str(e))
             jobs[job_id]["logs"].append(f"Error: {message}")
     finally:
         # The worker owns cleanup: deleting the folder from the cancel endpoint

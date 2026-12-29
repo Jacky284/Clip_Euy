@@ -4861,7 +4861,9 @@ function startPolling(jobId, tabKey, preserveProgress = false) {
         st.cancelLabel = 'Close';
         syncTabActivityDots();
 
-        let errMsg = data.error || 'An error occurred during processing. Check your connection or the link.';
+        let errMsg = String(data.error || 'An error occurred during processing. Check your connection or the link.')
+          .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '')
+          .trim();
         if (errMsg.includes('This video is unavailable')) {
           errMsg = 'This YouTube video may be private, deleted, or restricted. Try another video.';
         }

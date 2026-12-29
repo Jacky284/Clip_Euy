@@ -43,7 +43,7 @@ mcp = MCPServer(
 
 
 def luna_url() -> str:
-    return os.getenv("LUNA_URL", "http://127.0.0.1:8000").rstrip("/")
+    return (os.getenv("CLIP_EUY_URL") or os.getenv("LUNA_URL", "http://127.0.0.1:8000")).rstrip("/")
 
 
 def _call(method: str, path: str, body: Optional[dict] = None, timeout: float = 60) -> Any:
