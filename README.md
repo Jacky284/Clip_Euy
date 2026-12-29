@@ -119,7 +119,7 @@ mkdir -p output media-vault
 On Linux, also export your host user IDs so the container can write to them:
 
 ```bash
-export LUNA_UID=$(id -u) LUNA_GID=$(id -g)
+export CLIP_EUY_UID=$(id -u) CLIP_EUY_GID=$(id -g)
 ```
 
 Then start Clip Euy!:

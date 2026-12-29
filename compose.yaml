@@ -4,7 +4,7 @@ services:
     build: .
     init: true
     restart: unless-stopped
-    user: "${LUNA_UID:-1000}:${LUNA_GID:-1000}"
+    user: "${CLIP_EUY_UID:-${LUNA_UID:-1000}}:${CLIP_EUY_GID:-${LUNA_GID:-1000}}"
     security_opt:
       - "no-new-privileges:true"
     cap_drop:
