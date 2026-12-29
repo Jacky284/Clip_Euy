@@ -54,8 +54,14 @@
     (function () {
       var uiTheme = 'dark';
       try {
-        var savedTheme = window.localStorage.getItem('luna_ui_theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') uiTheme = savedTheme;
+        var params = new URLSearchParams(window.location.search || '');
+        var qTheme = params.get('theme');
+        if (qTheme === 'light' || qTheme === 'dark') {
+          uiTheme = qTheme;
+        } else {
+          var savedTheme = window.localStorage.getItem('luna_ui_theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') uiTheme = savedTheme;
+        }
       } catch (_) {}
       document.documentElement.setAttribute('data-theme', uiTheme);
     })();

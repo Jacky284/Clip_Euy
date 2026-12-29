@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="clip_euy/assets/ui/hero-night.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="clip_euy/assets/ui/hero-day.jpg">
-    <img src="clip_euy/assets/ui/hero-day.jpg" alt="Clip Euy!" width="100%" />
-  </picture>
-</p>
 <div align="center">
 
 # Clip Euy!
@@ -41,18 +34,18 @@
 
 <br />
 
-### Dark Mode (Moonlit Night)
+### Dark Mode (Minimalist Night Horizon)
 
 <p align="center">
-  <img src="clip_euy/assets/screenshots/clip-euy-home.png" alt="Clip Euy! Dark Mode with Moonlit Night papercraft theme" width="100%" />
+  <img src="clip_euy/assets/screenshots/clip-euy-home.png" alt="Clip Euy! Dark Mode with Minimalist Night Horizon theme" width="100%" />
 </p>
 
 <br />
 
-### Light Mode (Origami Blue-White Sky)
+### Light Mode (Minimalist Day Horizon)
 
 <p align="center">
-  <img src="clip_euy/assets/screenshots/clip-euy-home-light.png" alt="Clip Euy! Light Mode with Blue-White Origami Sky theme" width="100%" />
+  <img src="clip_euy/assets/screenshots/clip-euy-home-light.png" alt="Clip Euy! Light Mode with Minimalist Day Horizon theme" width="100%" />
 </p>
 
 </details>
