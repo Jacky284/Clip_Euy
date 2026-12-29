@@ -3195,14 +3195,49 @@ def _worker_process(job_id: str, req: ProcessRequest):
                 jobs[job_id]["stage_detail"] = f"Trimming segment {idx+1}/{total_segs} ({st_str} - {et_str})..."
                 jobs[job_id]["logs"].append(f"Trimming segment #{idx+1} ({st_str} - {et_str})...")
                 trim_t0 = time.monotonic()
-                extract_clip_segment(
-                    seg_source_path,
-                    out_clip_path,
-                    rel_start,
-                    rel_end,
-                    ratio=req.aspect_ratio,
-                    cancel_event=cancel_event,
+                use_smart_trim = (
+                    (bool(req.use_face_detect) or req.framing_mode in ("dual_face", "gaming"))
+                    and req.aspect_ratio not in ("original", "source")
                 )
+                if use_smart_trim:
+                    from clip_euy.clipper.clipper import crop_highlights_local
+
+                    crop_res = crop_highlights_local(
+                        seg_source_path,
+                        [{
+                            "start_time": rel_start,
+                            "end_time": rel_end,
+                            "title": f"Clip #{idx+1}",
+                            "score": 100,
+                        }],
+                        aspect_ratio=req.aspect_ratio,
+                        out_dir=job_output_dir,
+                        use_face_detect=bool(req.use_face_detect),
+                        framing_mode=req.framing_mode or "auto",
+                        target_quality=trim_fmt,
+                        cancel_event=cancel_event,
+                    )
+                    rendered_path = crop_res[0].get("clip_url") if crop_res else None
+                    if rendered_path and os.path.exists(rendered_path) and os.path.abspath(rendered_path) != os.path.abspath(out_clip_path):
+                        os.replace(rendered_path, out_clip_path)
+                    elif not rendered_path or not os.path.exists(out_clip_path):
+                        extract_clip_segment(
+                            seg_source_path,
+                            out_clip_path,
+                            rel_start,
+                            rel_end,
+                            ratio=req.aspect_ratio,
+                            cancel_event=cancel_event,
+                        )
+                else:
+                    extract_clip_segment(
+                        seg_source_path,
+                        out_clip_path,
+                        rel_start,
+                        rel_end,
+                        ratio=req.aspect_ratio,
+                        cancel_event=cancel_event,
+                    )
                 jobs[job_id]["logs"].append(
                     f"Trimmed segment #{idx+1} in {time.monotonic() - trim_t0:.1f}s."
                 )

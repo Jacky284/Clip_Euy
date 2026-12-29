@@ -45,6 +45,9 @@
       try {
         var savedLayout = window.localStorage.getItem('luna_nav_layout');
         if (savedLayout === 'side' || savedLayout === 'top') navLayout = savedLayout;
+        if (navLayout === 'side' && window.innerWidth >= 768 && window.localStorage.getItem('luna_sb_open') === '1') {
+          document.documentElement.setAttribute('data-sb-open', '1');
+        }
       } catch (_) {}
       document.documentElement.setAttribute('data-nav-layout', navLayout);
     })();
@@ -557,64 +560,6 @@
                 </div>
               </div>
 
-              <!-- Face Tracking / Crop Dropdown Pill -->
-              <div class="relative flex-shrink-0">
-                <button type="button" id="faceDetectDropdownBtn" aria-expanded="false"
-                  onclick="toggleFaceDetectDropdown(event)" class="pill-control">
-                  <span id="currentFaceDetectIcon" class="text-zinc-400 flex items-center">
-                    <i data-lucide="crop" class="w-3 h-3"></i>
-                  </span>
-                  <span id="currentFaceDetectLabel">Center Crop</span>
-                  <i data-lucide="chevron-down" class="w-2.5 h-2.5 text-zinc-400 transition-transform duration-200"
-                    id="faceChevron"></i>
-                </button>
-
-                <!-- Face Tracking Popover Menu -->
-                <div id="faceDetectMenu" data-open="false"
-                  class="popover-menu absolute left-0 top-full mt-1.5 w-[236px] z-50">
-                  <span class="gliding-menu-indicator pointer-events-none absolute left-[3px] right-[3px] rounded-[6px] bg-white/[0.08] z-[1]" style="opacity: 0; transition: top 220ms cubic-bezier(0.23,1,0.32,1), height 220ms cubic-bezier(0.23,1,0.32,1), opacity 150ms ease;"></span>
-                  <div onclick="selectFramingModeFromMenu(false, 'auto', 'Center Crop')" class="fd-menu-item active"
-                    data-fd="false" data-framing="auto">
-                    <i data-lucide="crop" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
-                    <div class="min-w-0">
-                      <div class="fd-item-title truncate">Center Crop</div>
-                      <div id="fdCenterCropDesc" class="text-[10.5px] text-zinc-400 leading-tight truncate">Static 9:16 center crop</div>
-                    </div>
-                  </div>
-                  <div onclick="selectFramingModeFromMenu(true, 'auto', 'Face Track')" class="fd-menu-item"
-                    data-fd="true" data-framing="auto">
-                    <i data-lucide="scan-face" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
-                    <div class="min-w-0">
-                      <div class="fd-item-title truncate">Face Track</div>
-                      <div class="text-[10.5px] text-zinc-400 leading-tight truncate">Follows 1 main speaker</div>
-                    </div>
-                  </div>
-                  <div onclick="selectFramingModeFromMenu(true, 'dual_face', 'Dual Split')" class="fd-menu-item"
-                    data-fd="true" data-framing="dual_face" data-ratio-only="9:16">
-                    <i data-lucide="rows-2" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
-                    <div class="min-w-0">
-                      <div class="fd-item-title truncate">Dual Split</div>
-                      <div class="fd-item-sub text-[10.5px] text-zinc-400 leading-tight truncate">Top &amp; bottom 2 speakers</div>
-                    </div>
-                  </div>
-                  <div onclick="selectFramingModeFromMenu(true, 'gaming', 'Gaming Split')" class="fd-menu-item"
-                    data-fd="true" data-framing="gaming" data-ratio-only="9:16">
-                    <i data-lucide="gamepad-2" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
-                    <div class="min-w-0">
-                      <div class="fd-item-title truncate">Gaming Split</div>
-                      <div class="fd-item-sub text-[10.5px] text-zinc-400 leading-tight truncate">Facecam top, game bottom</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- AI Mode Tuning Toggle Pill -->
-              <button type="button" id="aiOptionsBtn" aria-expanded="false" aria-controls="aiOptionsPanel"
-                onclick="toggleAiOptionsPanel(event)" class="pill-control">
-                <i data-lucide="sliders-horizontal" class="w-3 h-3 text-zinc-300"></i>
-                <span id="aiOptionsBtnLabel">Options</span>
-              </button>
-
             </div>
 
             <!-- 2. Video Ratio & FPS Dropdown Options -->
@@ -652,7 +597,7 @@
               </div>
             </div>
 
-            <!-- 3. Video Trimmer Options (Single Horizontal Row: Ratio, Start, End, [+]) -->
+            <!-- 3. Video Trimmer Ratio (Top Toolbar Row) -->
             <div id="drawer-trimmer" class="hidden flex flex-wrap items-center gap-1.5 flex-shrink-0">
               <!-- Trim Ratio Dropdown Selector (Placed immediately next to Video Trimmer) -->
               <div class="relative flex-shrink-0">
@@ -685,30 +630,64 @@
                   </div>
                 </div>
               </div>
-
-              <!-- Segment #1 Start Pill -->
-              <div id="trimStartPill_0" class="pill-control !py-0 !px-2.5 flex items-center gap-1 cursor-text flex-shrink-0" onclick="this.querySelector('input')?.focus()">
-                <span class="text-zinc-400 text-[11px] select-none pointer-events-none">Start:</span>
-                <input type="text" maxlength="8" id="trimInputStart_0" value="00:00"
-                  class="trim-input-field bg-transparent text-white text-xs font-mono text-center focus:outline-none w-[68px] selection:bg-white/20"
-                  placeholder="00:00" data-seg-idx="0" data-field="start_time" />
-              </div>
-
-              <!-- Segment #1 End Pill -->
-              <div id="trimEndPill_0" class="pill-control !py-0 !px-2.5 flex items-center gap-1 cursor-text flex-shrink-0" onclick="this.querySelector('input')?.focus()">
-                <span class="text-zinc-400 text-[11px] select-none pointer-events-none">End:</span>
-                <input type="text" maxlength="8" id="trimInputEnd_0" value="00:30"
-                  class="trim-input-field bg-transparent text-white text-xs font-mono text-center focus:outline-none w-[68px] selection:bg-white/20"
-                  placeholder="00:30" data-seg-idx="0" data-field="end_time" />
-              </div>
-
-              <!-- Simple Plus Button (Icon only) -->
-              <button type="button" id="btnAddTrimSegment" onclick="addTrimSegmentUI()"
-                class="pill-control !w-7 !h-7 !p-0 flex items-center justify-center hover:text-white transition-colors flex-shrink-0"
-                aria-label="Add clip segment">
-                <i data-lucide="plus" class="w-3.5 h-3.5 text-zinc-300"></i>
-              </button>
             </div>
+
+            <!-- Shared Framing & Options Pills (AI Clipper & Video Trimmer) -->
+            <div id="faceDetectWrap" class="hidden relative flex-shrink-0">
+              <button type="button" id="faceDetectDropdownBtn" aria-expanded="false"
+                onclick="toggleFaceDetectDropdown(event)" class="pill-control">
+                <span id="currentFaceDetectIcon" class="text-zinc-400 flex items-center">
+                  <i data-lucide="crop" class="w-3 h-3"></i>
+                </span>
+                <span id="currentFaceDetectLabel">Center Crop</span>
+                <i data-lucide="chevron-down" class="w-2.5 h-2.5 text-zinc-400 transition-transform duration-200"
+                  id="faceChevron"></i>
+              </button>
+
+              <!-- Face Tracking Popover Menu -->
+              <div id="faceDetectMenu" data-open="false"
+                class="popover-menu absolute left-0 top-full mt-1.5 w-[236px] z-50">
+                <span class="gliding-menu-indicator pointer-events-none absolute left-[3px] right-[3px] rounded-[6px] bg-white/[0.08] z-[1]" style="opacity: 0; transition: top 220ms cubic-bezier(0.23,1,0.32,1), height 220ms cubic-bezier(0.23,1,0.32,1), opacity 150ms ease;"></span>
+                <div onclick="selectFramingModeFromMenu(false, 'auto', 'Center Crop')" class="fd-menu-item active"
+                  data-fd="false" data-framing="auto">
+                  <i data-lucide="crop" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="fd-item-title truncate">Center Crop</div>
+                    <div id="fdCenterCropDesc" class="text-[10.5px] text-zinc-400 leading-tight truncate">Static 9:16 center crop</div>
+                  </div>
+                </div>
+                <div onclick="selectFramingModeFromMenu(true, 'auto', 'Face Track')" class="fd-menu-item"
+                  data-fd="true" data-framing="auto">
+                  <i data-lucide="scan-face" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="fd-item-title truncate">Face Track</div>
+                    <div class="text-[10.5px] text-zinc-400 leading-tight truncate">Follows 1 main speaker</div>
+                  </div>
+                </div>
+                <div onclick="selectFramingModeFromMenu(true, 'dual_face', 'Dual Split')" class="fd-menu-item"
+                  data-fd="true" data-framing="dual_face" data-ratio-only="9:16">
+                  <i data-lucide="rows-2" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="fd-item-title truncate">Dual Split</div>
+                    <div class="fd-item-sub text-[10.5px] text-zinc-400 leading-tight truncate">Top &amp; bottom 2 speakers</div>
+                  </div>
+                </div>
+                <div onclick="selectFramingModeFromMenu(true, 'gaming', 'Gaming Split')" class="fd-menu-item"
+                  data-fd="true" data-framing="gaming" data-ratio-only="9:16">
+                  <i data-lucide="gamepad-2" class="w-3.5 h-3.5 fd-icon flex-shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="fd-item-title truncate">Gaming Split</div>
+                    <div class="fd-item-sub text-[10.5px] text-zinc-400 leading-tight truncate">Facecam top, game bottom</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="aiOptionsBtn" aria-expanded="false" aria-controls="aiOptionsPanel"
+              onclick="toggleAiOptionsPanel(event)" class="hidden pill-control">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3 text-zinc-300"></i>
+              <span id="aiOptionsBtnLabel">Options</span>
+            </button>
 
           </div>
 
@@ -717,6 +696,32 @@
             <span id="mainBtnText">Download</span>
           </button>
 
+        </div>
+
+        <!-- Video Trimmer Timestamp Row (Placed BELOW the main toolbar row) -->
+        <div id="trimTimestampRow" class="hidden mt-2 flex flex-wrap items-center gap-1.5">
+          <!-- Segment #1 Start Pill -->
+          <div id="trimStartPill_0" class="pill-control !py-0 !px-2.5 flex items-center gap-1 cursor-text flex-shrink-0" onclick="this.querySelector('input')?.focus()">
+            <span class="text-zinc-400 text-[11px] select-none pointer-events-none">Start:</span>
+            <input type="text" maxlength="8" id="trimInputStart_0" value="00:00"
+              class="trim-input-field bg-transparent text-white text-xs font-mono text-center focus:outline-none w-[68px] selection:bg-white/20"
+              placeholder="00:00" data-seg-idx="0" data-field="start_time" />
+          </div>
+
+          <!-- Segment #1 End Pill -->
+          <div id="trimEndPill_0" class="pill-control !py-0 !px-2.5 flex items-center gap-1 cursor-text flex-shrink-0" onclick="this.querySelector('input')?.focus()">
+            <span class="text-zinc-400 text-[11px] select-none pointer-events-none">End:</span>
+            <input type="text" maxlength="8" id="trimInputEnd_0" value="00:30"
+              class="trim-input-field bg-transparent text-white text-xs font-mono text-center focus:outline-none w-[68px] selection:bg-white/20"
+              placeholder="00:30" data-seg-idx="0" data-field="end_time" />
+          </div>
+
+          <!-- Simple Plus Button (Icon only) -->
+          <button type="button" id="btnAddTrimSegment" onclick="addTrimSegmentUI()"
+            class="pill-control !w-7 !h-7 !p-0 flex items-center justify-center hover:text-white transition-colors flex-shrink-0"
+            aria-label="Add clip segment">
+            <i data-lucide="plus" class="w-3.5 h-3.5 text-zinc-300"></i>
+          </button>
         </div>
 
         <!-- Additional Trim Segments Container (Appears BELOW the main toolbar row, perfectly aligned under Start pill) -->

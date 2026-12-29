@@ -555,6 +555,16 @@ function selectTrimRatioFromMenu(r, label) {
   });
 
   closeDropdownSmoothly('trimRatioMenu', 'trimRatioChevron', 'trimRatioDropdownBtn', 80);
+  if (nextRatio !== '9:16' && (selectedFramingMode === 'gaming' || selectedFramingMode === 'dual_face')) {
+    selectedFaceDetect = true;
+    selectedFramingMode = 'auto';
+    const fLabel = document.getElementById('currentFaceDetectLabel');
+    const fIcon = document.getElementById('currentFaceDetectIcon');
+    if (fLabel) fLabel.innerText = 'Face Track';
+    if (fIcon) fIcon.innerHTML = '<i data-lucide="scan-face" class="w-3 h-3"></i>';
+    lucide.createIcons();
+  }
+  syncFaceDetectLockUI();
   requestAnimationFrame(alignExtraTrimSegments);
 }
 var currentLang = 'id';
@@ -710,14 +720,21 @@ async function selectNavLayout(layout) {
   }
 }
 
-function openLunaSidebar() {
+function openLunaSidebar(opts = {}) {
   if (getActiveNavLayout() !== 'side' || document.body.classList.contains('in-workspace')) return;
   const sb = document.getElementById('lunaSidebar');
   const scrim = document.getElementById('lunaSidebarScrim');
   const brandBtn = document.getElementById('sbBrandToggleBtn');
   const spaceTip = document.getElementById('lunaRailSpaceTooltip');
+  const isDesktop = window.innerWidth >= 768;
   if (sb) sb.classList.add('is-open');
-  if (scrim) scrim.classList.add('is-open');
+  if (scrim && !isDesktop) scrim.classList.add('is-open');
+  if (isDesktop) {
+    document.documentElement.setAttribute('data-sb-open', '1');
+    if (opts.persist !== false) {
+      try { window.localStorage.setItem('luna_sb_open', '1'); } catch (_) {}
+    }
+  }
   if (brandBtn) {
     brandBtn.setAttribute('aria-expanded', 'true');
     brandBtn.setAttribute('aria-label', 'Clip Euy! Studio');
@@ -726,19 +743,42 @@ function openLunaSidebar() {
   renderSidebarWorkspaces();
 }
 
-function closeLunaSidebar() {
+function closeLunaSidebar(opts = {}) {
   const sb = document.getElementById('lunaSidebar');
   const scrim = document.getElementById('lunaSidebarScrim');
   const brandBtn = document.getElementById('sbBrandToggleBtn');
   const spaceTip = document.getElementById('lunaRailSpaceTooltip');
   if (sb) sb.classList.remove('is-open');
   if (scrim) scrim.classList.remove('is-open');
+  document.documentElement.removeAttribute('data-sb-open');
+  if (window.innerWidth >= 768 && opts.persist !== false) {
+    try { window.localStorage.setItem('luna_sb_open', '0'); } catch (_) {}
+  }
   if (brandBtn) {
     brandBtn.setAttribute('aria-expanded', 'false');
     brandBtn.setAttribute('aria-label', 'Open sidebar');
   }
   if (spaceTip) spaceTip.classList.remove('is-visible');
 }
+
+(function initDockedSidebarState() {
+  const restore = () => {
+    try {
+      if (
+        getActiveNavLayout() === 'side' &&
+        window.innerWidth >= 768 &&
+        window.localStorage.getItem('luna_sb_open') === '1'
+      ) {
+        openLunaSidebar({ persist: false });
+      }
+    } catch (_) {}
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore, { once: true });
+  } else {
+    restore();
+  }
+})();
 
 function toggleLunaSidebar() {
   const sb = document.getElementById('lunaSidebar');
@@ -848,8 +888,8 @@ async function handleLunaThemePreviewClick(mode) {
 
 function selectNavFromSidebar(tab) {
   switchMainTab(tab);
-  if (currentMainTab === tab || (tab === 'settings' && settingsModalOpen)) {
-    closeLunaSidebar();
+  if (window.innerWidth < 768 && (currentMainTab === tab || (tab === 'settings' && settingsModalOpen))) {
+    closeLunaSidebar({ persist: false });
   }
 }
 
@@ -892,7 +932,9 @@ function openWorkspaceFromSidebar(projectId) {
   if (settingsModalOpen) {
     closeSettingsModal({ force: true, updateUrl: false });
   }
-  closeLunaSidebar();
+  if (window.innerWidth < 768) {
+    closeLunaSidebar({ persist: false });
+  }
   if (currentMainTab !== 'vault') {
     switchMainTab('vault', { updateUrl: false });
   }
@@ -1624,10 +1666,18 @@ function syncRatioControlLock(btnId, chevId, locked, lockTitle = 'YouTube Shorts
   if (chev) chev.classList.toggle('hidden', locked);
 }
 
+function getActiveFramingRatio() {
+  const trimmerEl = document.getElementById('drawer-trimmer');
+  const isTrimmerActive = Boolean(trimmerEl && !trimmerEl.classList.contains('hidden'));
+  return isTrimmerActive ? selectedTrimRatio : selectedRatio;
+}
+
 function syncFaceDetectLockUI() {
-  const locked = selectedRatio === '16:9' || selectedRatio === 'original';
-  const isVertical916 = selectedRatio === '9:16';
-  const lockTitle = selectedRatio === 'original'
+  const activeRatio = getActiveFramingRatio();
+  const isTrimmerActive = Boolean(document.getElementById('drawer-trimmer') && !document.getElementById('drawer-trimmer').classList.contains('hidden'));
+  const locked = !isTrimmerActive && (activeRatio === '16:9' || activeRatio === 'original');
+  const isVertical916 = activeRatio === '9:16';
+  const lockTitle = activeRatio === 'original'
     ? 'Face Track is unavailable for Original ratio'
     : 'Face Track is unavailable for 16:9 Wide ratio';
   syncRatioControlLock(
@@ -1639,17 +1689,16 @@ function syncFaceDetectLockUI() {
 
   const centerDesc = document.getElementById('fdCenterCropDesc');
   if (centerDesc) {
-    centerDesc.innerText = locked ? 'Full frame (no crop)' : `Static ${selectedRatio} center crop`;
+    centerDesc.innerText = locked ? 'Full frame (no crop)' : `Static ${activeRatio} center crop`;
   }
 
   document.querySelectorAll('#faceDetectMenu .fd-menu-item[data-ratio-only="9:16"]').forEach((item) => {
-    const disabled = !isVertical916;
+    const disabled = false;
     item.classList.toggle('is-disabled', disabled);
-    item.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+    item.setAttribute('aria-disabled', 'false');
     const sub = item.querySelector('.fd-item-sub');
-    if (sub) {
-      if (!sub.dataset.origText) sub.dataset.origText = (sub.textContent || '').trim();
-      sub.textContent = disabled ? '9:16 vertical only' : sub.dataset.origText;
+    if (sub && sub.dataset.origText) {
+      sub.textContent = sub.dataset.origText;
     }
   });
 
@@ -2192,24 +2241,36 @@ function updateDrawer(feat) {
   const drawerQuality = document.getElementById('drawer-quality');
   const drawerQualityPill = document.getElementById('drawer-quality-pill');
   const drawerTrimmer = document.getElementById('drawer-trimmer');
+  const trimTimestampRow = document.getElementById('trimTimestampRow');
   const extraTrimmer = document.getElementById('trimExtraSegmentsWrapper');
+  const faceDetectWrap = document.getElementById('faceDetectWrap');
+  const aiOptionsBtn = document.getElementById('aiOptionsBtn');
 
-  [drawerAi, drawerQuality, drawerQualityPill, drawerTrimmer, extraTrimmer].forEach(el => {
+  [drawerAi, drawerQuality, drawerQualityPill, drawerTrimmer, trimTimestampRow, extraTrimmer, faceDetectWrap, aiOptionsBtn].forEach(el => {
     if (el) el.classList.add('hidden');
   });
 
-  if (feat.drawer === 'ai-clip') {
+    if (feat.drawer === 'ai-clip') {
     if (drawerQualityPill) drawerQualityPill.classList.remove('hidden');
     if (drawerAi) drawerAi.classList.remove('hidden');
+    if (faceDetectWrap) faceDetectWrap.classList.remove('hidden');
+    if (aiOptionsBtn) aiOptionsBtn.classList.remove('hidden');
+    syncFaceDetectLockUI();
   } else {
-    if (aiOptionsPanelOpen) closeAiOptionsModal();
     if (feat.drawer === 'quality') {
+      if (aiOptionsPanelOpen) closeAiOptionsModal();
       if (drawerQualityPill) drawerQualityPill.classList.remove('hidden');
       if (drawerQuality) drawerQuality.classList.remove('hidden');
     } else if (feat.drawer === 'trimmer') {
+      if (aiOptionsPanelOpen) closeAiOptionsModal();
       if (drawerQualityPill) drawerQualityPill.classList.remove('hidden');
       if (drawerTrimmer) drawerTrimmer.classList.remove('hidden');
+      if (trimTimestampRow) trimTimestampRow.classList.remove('hidden');
+      if (faceDetectWrap) faceDetectWrap.classList.remove('hidden');
       renderTrimSegments();
+      syncFaceDetectLockUI();
+    } else if (aiOptionsPanelOpen) {
+      closeAiOptionsModal();
     }
   }
 }
@@ -2416,11 +2477,19 @@ function toggleFaceDetectDropdown(e) {
 }
 
 function selectFramingModeFromMenu(val, framing, label) {
-  const locked = selectedRatio === '16:9' || selectedRatio === 'original';
+  const trimmerEl = document.getElementById('drawer-trimmer');
+  const isTrimmerActive = Boolean(trimmerEl && !trimmerEl.classList.contains('hidden'));
+  let activeRatio = isTrimmerActive ? selectedTrimRatio : selectedRatio;
   const reqFraming = framing || 'auto';
-  if (!locked && selectedRatio !== '9:16' && (reqFraming === 'dual_face' || reqFraming === 'gaming')) {
-    return;
+  if ((reqFraming === 'dual_face' || reqFraming === 'gaming') && activeRatio !== '9:16') {
+    if (isTrimmerActive && typeof selectTrimRatioFromMenu === 'function') {
+      selectTrimRatioFromMenu('9:16', '9:16 Vertical');
+    } else if (!isTrimmerActive && typeof selectRatioFromMenu === 'function') {
+      selectRatioFromMenu('9:16', '9:16 Vertical');
+    }
+    activeRatio = '9:16';
   }
+  const locked = !isTrimmerActive && (activeRatio === '16:9' || activeRatio === 'original');
   selectedFaceDetect = locked ? false : (val === true || val === 'true');
   selectedFramingMode = (locked || !selectedFaceDetect) ? 'auto' : reqFraming;
   const displayLabel = locked ? 'Full Frame' : (selectedFaceDetect ? label : 'Center Crop');
@@ -4459,8 +4528,8 @@ async function executeActualProcess(workspaceName, workspaceMode = 'new') {
       aspect_ratio: action === 'type_yt_clip' ? selectedTrimRatio : (['type_yt_video', 'type_kick_video'].includes(action) ? selectedVideoRatio : selectedRatio),
       fps: 'auto',
       use_face_detect: selectedFaceDetect,
-      framing_mode: isAiClip ? selectedFramingMode : 'auto',
-      fast_mode: isAiClip ? aiFastMode : true,
+      framing_mode: (isAiClip || action === 'type_yt_clip') ? selectedFramingMode : 'auto',
+      fast_mode: (isAiClip || action === 'type_yt_clip') ? aiFastMode : true,
       zero_api: false,
       burn_captions: false,
       focus_prompt: (isAiClip && focusPromptVal) ? focusPromptVal : undefined,

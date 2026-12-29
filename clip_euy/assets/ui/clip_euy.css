@@ -4633,6 +4633,20 @@ html[data-nav-layout="side"]:not([data-init-route="workspace"]) body:not(.in-wor
 @media (min-width: 768px) {
   html[data-nav-layout="side"]:not([data-init-route="workspace"]) body:not(.in-workspace) {
     padding-left: 60px;
+    transition: padding-left 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-nav-layout="side"][data-sb-open="1"]:not([data-init-route="workspace"]) body:not(.in-workspace) {
+    padding-left: 268px;
+  }
+
+  html[data-nav-layout="side"] .luna-sb-scrim {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  html[data-nav-layout="side"] .luna-sidebar.is-open::after {
+    opacity: 0 !important;
   }
 
   html[data-nav-layout="side"] .luna-guide-aside {
