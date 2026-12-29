@@ -7912,13 +7912,13 @@ body {
 }
 
 .clip-euy-hero-night {
-  background-image: url('/assets/ui/hero-night.jpg');
+  background-image: url('/assets/ui/hero-night.jpg?v=2');
   opacity: 1;
   visibility: visible;
 }
 
 .clip-euy-hero-day {
-  background-image: url('/assets/ui/hero-day.jpg');
+  background-image: url('/assets/ui/hero-day.jpg?v=2');
   opacity: 0;
   visibility: hidden;
 }

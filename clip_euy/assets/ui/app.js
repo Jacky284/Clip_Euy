@@ -349,13 +349,7 @@ function syncTrimModel(input) {
 
 function bindTrimInputEvents() {
   document.querySelectorAll('.trim-input-field').forEach(input => {
-    // Initialize internal digits buffer from current DOM value
-    if (typeof input._digits === 'undefined') {
-      input._digits = (input.value || '').replace(/\D/g, '');
-    }
-
     input.onfocus = function() {
-      this._justFocused = true;
       setTimeout(() => this.select(), 10);
     };
 
@@ -366,100 +360,34 @@ function bindTrimInputEvents() {
     };
 
     input.onkeydown = function(e) {
-      // Allow navigation & standard control keys
-      if (['Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Escape'].includes(e.key)) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-
       if (e.key === 'Enter') {
         e.preventDefault();
         this.blur();
         return;
       }
+      if (['Tab', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Escape'].includes(e.key)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-9:]$/.test(e.key)) return;
 
-      if (e.key === 'Backspace' || e.key === 'Delete') {
-        e.preventDefault();
-        if (this._justFocused || (this.selectionStart === 0 && this.selectionEnd === this.value.length)) {
-          this._digits = '';
-          this._justFocused = false;
-        } else {
-          this._digits = (this._digits || '').slice(0, -1);
-        }
-        const res = renderTimeFromDigits(this._digits);
-        this.value = res.text;
-        try { this.setSelectionRange(res.cursor, res.cursor); } catch (err) {}
-        syncTrimModel(this);
-        return;
-      }
-
-      if (e.key === ':') {
-        e.preventDefault();
-        this._justFocused = false;
-        let d = this._digits || '';
-        if (d.length === 1) {
-          this._digits = '0' + d;
-        } else if (d.length === 3) {
-          this._digits = d.slice(0, 2) + '0' + d[2];
-        }
-        const res = renderTimeFromDigits(this._digits);
-        this.value = res.text;
-        try { this.setSelectionRange(res.cursor, res.cursor); } catch (err) {}
-        syncTrimModel(this);
-        return;
-      }
-
-      if (/^[0-9]$/.test(e.key)) {
-        e.preventDefault();
-        if (this._justFocused || (this.selectionStart === 0 && this.selectionEnd === this.value.length)) {
-          this._digits = e.key;
-          this._justFocused = false;
-        } else {
-          if ((this._digits || '').length >= 6) return;
-          this._digits = (this._digits || '') + e.key;
-        }
-        const res = renderTimeFromDigits(this._digits);
-        this.value = res.text;
-        try { this.setSelectionRange(res.cursor, res.cursor); } catch (err) {}
-        syncTrimModel(this);
-        return;
-      }
-
-      // Disallow any other keystroke
       e.preventDefault();
     };
 
-    // Safety fallback for paste
-    input.onpaste = function(e) {
-      e.preventDefault();
-      const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
-      const digits = pasted.replace(/\D/g, '').slice(0, 6);
-      if (digits) {
-        this._digits = digits;
-        this._justFocused = false;
-        const res = renderTimeFromDigits(this._digits);
-        this.value = res.text;
-        try { this.setSelectionRange(res.cursor, res.cursor); } catch (err) {}
-        syncTrimModel(this);
-      }
+    input.onpaste = function() {
+      setTimeout(() => syncTrimModel(this), 0);
     };
 
-    // Safety fallback for mobile/virtual keyboards
     input.oninput = function() {
-      if (!this.value.includes(':')) {
-        let raw = this.value.replace(/\D/g, '').slice(0, 6);
-        this._digits = raw;
-        const res = renderTimeFromDigits(raw);
-        this.value = res.text;
-        try { this.setSelectionRange(res.cursor, res.cursor); } catch (err) {}
+      const cleaned = this.value.replace(/[^0-9:]/g, '').slice(0, 8);
+      if (cleaned !== this.value) {
+        this.value = cleaned;
       }
       syncTrimModel(this);
     };
 
-    // Validation & Auto-correction: End MUST be strictly greater than Start
+    // Validation & Auto-correction: Format & ensure End > Start only on Enter / blur
     input.onblur = function() {
-      this._justFocused = false;
       const formatted = parseAndFormatTime(this.value);
       this.value = formatted;
-      this._digits = formatted.replace(/\D/g, '');
 
       const segId = this.getAttribute('data-seg-id');
       const segIdx = this.getAttribute('data-seg-idx');
