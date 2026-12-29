@@ -1,6 +1,6 @@
 {
   "name": "clip-euy-studio",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Clip Euy!: Multi-Platform Media & AI Shorts Web Studio",
   "scripts": {
     "dev": "python -m clip_euy",
