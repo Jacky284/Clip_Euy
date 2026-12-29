@@ -569,7 +569,7 @@ if (window.lucide && typeof window.lucide.createIcons === 'function') {
 
 const SUB_FEATURES = {
   youtube: [
-    { id: 'type_yt_video', label: 'Full HD Video', desc: '1080p / 720p MP4', icon: 'film', btnText: 'Download', drawer: 'quality' },
+    { id: 'type_yt_video', label: 'Full HD Video', desc: '2K / 1080p / 720p MP4', icon: 'film', btnText: 'Download', drawer: 'quality' },
     { id: 'type_yt_mp3', label: 'Audio MP3', desc: '320kbps High Quality', icon: 'music', btnText: 'Download', drawer: null },
     { id: 'type_yt_clip', label: 'Video Trimmer', desc: 'Manually trim video duration', icon: 'scissors', btnText: 'Download', drawer: 'trimmer' }
   ],
@@ -582,7 +582,7 @@ const SUB_FEATURES = {
     { id: 'type_tt_mp3', label: 'Audio MP3', desc: 'TikTok song / soundtrack', icon: 'music', btnText: 'Download', drawer: null }
   ],
   kick: [
-    { id: 'type_kick_video', label: 'Video MP4', desc: '1080p / 720p MP4', icon: 'film', btnText: 'Download', drawer: 'quality' },
+    { id: 'type_kick_video', label: 'Video MP4', desc: '2K / 1080p / 720p MP4', icon: 'film', btnText: 'Download', drawer: 'quality' },
     { id: 'type_kick_mp3', label: 'Audio MP3', desc: 'Clip or VOD audio', icon: 'music', btnText: 'Download', drawer: null }
   ]
 };
@@ -720,7 +720,7 @@ function openLunaSidebar() {
   if (scrim) scrim.classList.add('is-open');
   if (brandBtn) {
     brandBtn.setAttribute('aria-expanded', 'true');
-    brandBtn.setAttribute('aria-label', 'Luna Studio');
+    brandBtn.setAttribute('aria-label', 'Clip Euy! Studio');
   }
   if (spaceTip) spaceTip.classList.remove('is-visible');
   renderSidebarWorkspaces();
@@ -1441,7 +1441,7 @@ function isYoutubeShortUrl(url) {
 }
 
 const SUPPORTED_MEDIA_DOMAINS = ['youtube.com', 'youtu.be', 'instagram.com', 'instagr.am', 'tiktok.com', 'kick.com'];
-const QUALITY_LABELS = { '1080': '1080p FHD', '720': '720p HD' };
+const QUALITY_LABELS = { '1440': '1440p 2K', '1080': '1080p FHD', '720': '720p HD' };
 
 function isSupportedMediaHost(hostname) {
   const host = String(hostname || '').toLowerCase();
@@ -2207,6 +2207,7 @@ function updateDrawer(feat) {
       if (drawerQualityPill) drawerQualityPill.classList.remove('hidden');
       if (drawerQuality) drawerQuality.classList.remove('hidden');
     } else if (feat.drawer === 'trimmer') {
+      if (drawerQualityPill) drawerQualityPill.classList.remove('hidden');
       if (drawerTrimmer) drawerTrimmer.classList.remove('hidden');
       renderTrimSegments();
     }
@@ -4669,7 +4670,7 @@ function startPolling(jobId, tabKey, preserveProgress = false) {
   function handlePollFailure() {
     consecutivePollErrors += 1;
     if (consecutivePollErrors >= 5 && currentMainTab === resolvedTab && stageSubTitle) {
-      stageSubTitle.innerText = 'Connection to local Luna server interrupted, retrying...';
+      stageSubTitle.innerText = 'Connection to local Clip Euy! server interrupted, retrying...';
     }
     if (consecutivePollErrors >= 20) {
       if (intervalId) clearInterval(intervalId);
@@ -4701,7 +4702,7 @@ function startPolling(jobId, tabKey, preserveProgress = false) {
         mainActionBtn.disabled = false;
         mainActionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         setCancelButtonVisible(true, 'Close');
-        showNoticeModal('Connection lost', 'Could not reach the local Luna server. Check if Luna is still running and try again.');
+        showNoticeModal('Connection lost', 'Could not reach the local Clip Euy! server. Check if Clip Euy! is still running and try again.');
       }
     }
   }
@@ -5873,7 +5874,7 @@ function switchMainTab(tab, options = {}) {
         pill.style.width = '0px';
       }
 
-      document.title = 'Luna: Settings';
+      document.title = 'Clip Euy!: Settings';
       try {
         if (typeof loadSettingsData === 'function') loadSettingsData();
       } catch (e) {
@@ -5899,7 +5900,7 @@ function switchMainTab(tab, options = {}) {
         pill.style.width = '0px';
       }
 
-      document.title = 'Luna: User Guide';
+      document.title = 'Clip Euy!: User Guide';
       if (typeof initGuidePill === 'function') {
         requestAnimationFrame(() => initGuidePill());
       }
@@ -5924,13 +5925,13 @@ function switchMainTab(tab, options = {}) {
         }
         syncHeroModeUI();
         document.title = tab === 'optimizer'
-          ? 'Luna: Optimizer'
-          : (tab === 'clipper' ? 'Luna: AI Clipper' : 'Luna: Video Downloader & Trimmer');
+          ? 'Clip Euy!: Optimizer'
+          : (tab === 'clipper' ? 'Clip Euy!: AI Clipper' : 'Clip Euy!: Video Downloader & Trimmer');
       } else if (tab === 'vault') {
         document.body.classList.remove('hero-stage-centered');
         if (sectionStudio) sectionStudio.classList.add('hidden');
         if (sectionVault) sectionVault.classList.remove('hidden');
-        document.title = 'Luna: Workspace';
+        document.title = 'Clip Euy!: Workspace';
 
         if (!currentActiveProjectId && !document.body.classList.contains('in-workspace')) {
           const listView = document.getElementById('vaultProjectsListView');
@@ -6366,11 +6367,12 @@ function toggleSecret(inputId, iconId) {
   const icon = document.getElementById(iconId);
   if (!el || !icon) return;
 
-  if (el.type === 'password') {
-    el.type = 'text';
+  if (el.classList.contains('secret-masked') || el.type === 'password') {
+    el.classList.remove('secret-masked');
+    if (el.type === 'password') el.type = 'text';
     icon.setAttribute('data-lucide', 'eye-off');
   } else {
-    el.type = 'password';
+    el.classList.add('secret-masked');
     icon.setAttribute('data-lucide', 'eye');
   }
   lucide.createIcons();
@@ -6506,7 +6508,7 @@ async function deleteProviderKey(provider) {
   const label = PROVIDER_KEY_LABELS[provider] || provider;
   const confirmed = await showConfirmModal(
     'Delete API key?',
-    `The saved ${label} API key (····${state.hint}) will be removed from Luna.`,
+    `The saved ${label} API key (····${state.hint}) will be removed from Clip Euy!.`,
     'Delete',
     'danger'
   );
@@ -9651,7 +9653,7 @@ function closeProjectPage(options = {}) {
   if (!options.preserveHash) {
     syncLocationHash(currentMainTab === 'vault' ? '#vault' : '', { replace: true });
   }
-  document.title = currentMainTab === 'vault' ? 'Luna: Workspace' : 'Luna: AI Video Clipper & Downloader';
+  document.title = currentMainTab === 'vault' ? 'Clip Euy!: Workspace' : 'Clip Euy!: AI Video Clipper & Downloader';
 
   const listView = document.getElementById('vaultProjectsListView');
   const clipContainer = document.getElementById('clipperWorkflowContainer');
@@ -12101,8 +12103,8 @@ function openUpdateModal(data) {
     if (heading) heading.textContent = latestVer ? `Update ${latestVer} Available` : 'Update Available';
     if (desc) {
       desc.textContent = data.reason === 'untracked_install'
-        ? 'A Luna update is available. Updating once will also sync local version tracking.'
-        : 'A newer version of Luna is ready to install. Your settings and saved media will stay untouched.';
+        ? 'A Clip Euy! update is available. Updating once will also sync local version tracking.'
+        : 'A newer version of Clip Euy! is ready to install. Your settings and saved media will stay untouched.';
     }
     if (meta) meta.classList.remove('hidden');
     if (verLabel) verLabel.textContent = latestVer ? 'Update version' : 'Latest build';
@@ -12145,8 +12147,8 @@ function openUpdateModal(data) {
     if (desc) {
       const verTag = currentVer || (data && data.current_short_sha ? data.current_short_sha : '');
       desc.textContent = verTag
-        ? `Luna ${verTag} is already running the latest version.`
-        : 'Luna is already running the latest version.';
+        ? `Clip Euy! ${verTag} is already running the latest version.`
+        : 'Clip Euy! is already running the latest version.';
     }
     if (meta) meta.classList.add('hidden');
     if (toggleRow) toggleRow.classList.add('hidden');
@@ -12191,7 +12193,7 @@ function showUpdateAvailableToast(data) {
 
   const titleText = `Update ${ver} is available`;
   const rawRelTitle = String(data.release_title || '').trim();
-  const descText = rawRelTitle && rawRelTitle !== ver ? rawRelTitle : 'A new Luna release is ready to install.';
+  const descText = rawRelTitle && rawRelTitle !== ver ? rawRelTitle : 'A new Clip Euy! release is ready to install.';
 
   lunaToast.add({
     type: 'info',
@@ -12283,7 +12285,7 @@ async function waitForServerRestartAndReload() {
           lunaToast.update(__lunaUpdateToastId, {
             type: 'success',
             title: 'Update complete',
-            description: 'Reloading Luna...',
+            description: 'Reloading Clip Euy!...',
             indeterminate: false,
             timeout: 3000,
           });
@@ -12300,7 +12302,7 @@ async function waitForServerRestartAndReload() {
     lunaToast.update(__lunaUpdateToastId, {
       type: 'warning',
       title: 'Restart pending',
-      description: 'Update finished. Please refresh or reopen Luna.',
+      description: 'Update finished. Please refresh or reopen Clip Euy!.',
       indeterminate: false,
       timeout: 5000,
     });
@@ -12316,8 +12318,8 @@ async function startLunaUpdate() {
 
   __lunaUpdateToastId = lunaToast.add({
     type: 'info',
-    title: 'Updating Luna',
-    description: targetTag ? `Downloading Luna ${targetTag}...` : 'Downloading latest update...',
+    title: 'Updating Clip Euy!',
+    description: targetTag ? `Downloading Clip Euy! ${targetTag}...` : 'Downloading latest update...',
     timeout: 0,
     closable: false,
     indeterminate: true,
@@ -12349,8 +12351,8 @@ async function startLunaUpdate() {
         // Connection reset during server restart — wait for the new process to come up.
         if (__lunaUpdateToastId) {
           lunaToast.update(__lunaUpdateToastId, {
-            title: 'Updating Luna',
-            description: 'Restarting Luna...',
+            title: 'Updating Clip Euy!',
+            description: 'Restarting Clip Euy!...',
             indeterminate: true,
           });
         }
@@ -12368,7 +12370,7 @@ async function startLunaUpdate() {
         }
         if (__lunaUpdateToastId && st.message) {
           lunaToast.update(__lunaUpdateToastId, {
-            title: 'Updating Luna',
+            title: 'Updating Clip Euy!',
             description: st.message,
             indeterminate: true,
           });
@@ -12379,8 +12381,8 @@ async function startLunaUpdate() {
       if (st.status === 'restarting') {
         if (__lunaUpdateToastId) {
           lunaToast.update(__lunaUpdateToastId, {
-            title: 'Updating Luna',
-            description: 'Restarting Luna...',
+            title: 'Updating Clip Euy!',
+            description: 'Restarting Clip Euy!...',
             indeterminate: true,
           });
         }
@@ -12394,7 +12396,7 @@ async function startLunaUpdate() {
           lunaToast.update(__lunaUpdateToastId, {
             type: 'success',
             title: 'Update complete',
-            description: 'Luna has been updated to the latest version.',
+            description: 'Clip Euy! has been updated to the latest version.',
             indeterminate: false,
             timeout: 3000,
           });
@@ -12413,13 +12415,13 @@ async function startLunaUpdate() {
       lunaToast.update(__lunaUpdateToastId, {
         type: 'error',
         title: 'Update failed',
-        description: err.message || 'Could not update Luna.',
+        description: err.message || 'Could not update Clip Euy!.',
         indeterminate: false,
         timeout: 5500,
       });
       __lunaUpdateToastId = null;
     } else {
-      showToast(err.message || 'Could not update Luna.', true);
+      showToast(err.message || 'Could not update Clip Euy!.', true);
     }
   }
 }

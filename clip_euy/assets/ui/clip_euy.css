@@ -7923,12 +7923,12 @@ html[data-theme="light"] .clip-euy-hero-day {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 68% 58% at 50% 48%, rgba(4, 9, 22, 0.36), rgba(4, 9, 22, 0.10) 72%, transparent 100%);
+  background: radial-gradient(ellipse 70% 54% at 50% 45%, rgba(4, 9, 22, 0.24) 0%, transparent 72%);
   transition: background 0.35s ease;
 }
 
 html[data-theme="light"] .clip-euy-hero-scrim {
-  background: radial-gradient(ellipse 62% 48% at 50% 44%, rgba(2, 92, 198, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 70% 52% at 50% 44%, rgba(11, 107, 203, 0.18) 0%, transparent 72%);
 }
 
 /* Light Mode: Blue-White Sky Base */
@@ -7982,6 +7982,11 @@ html[data-theme="light"] #studioBgCssLayer {
   border-right-color: rgba(147, 197, 253, 0.12) !important;
 }
 
+/* Mask API key inputs without type="password" so browsers never trigger login/password autofill */
+.secret-masked {
+  -webkit-text-security: disc;
+}
+
 /* Light Mode: Sky Hero Contrast & Floating White Cards (Reference Style) */
 html[data-theme="light"] .luna-hero-greeting {
   color: #ffffff !important;
@@ -7995,15 +8000,17 @@ html[data-theme="light"] body.tab-guide .luna-hero-greeting {
 }
 
 html[data-theme="light"] .luna-hero-mode-tabs {
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 28px rgba(7, 65, 145, 0.16);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 8px 24px rgba(7, 65, 145, 0.10);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 html[data-theme="light"] .luna-hero-mode-thumb {
-  background: #0b6bcb;
-  box-shadow: 0 4px 12px rgba(11, 107, 203, 0.3);
+  background: rgba(11, 107, 203, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 10px rgba(11, 107, 203, 0.24);
 }
 
 html[data-theme="light"] .luna-hero-mode-btn {
@@ -8015,35 +8022,84 @@ html[data-theme="light"] .luna-hero-mode-btn.is-active {
 }
 
 html[data-theme="light"] .hero-capsule {
-  background: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 22px 48px -12px rgba(7, 65, 145, 0.25), 0 2px 6px rgba(7, 65, 145, 0.08) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 18px 42px -14px rgba(7, 65, 145, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 
 html[data-theme="light"] .hero-capsule:focus-within {
-  border-color: #93c5fd !important;
-  box-shadow: 0 24px 52px -12px rgba(7, 65, 145, 0.3), 0 0 0 3px rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(147, 197, 253, 0.85) !important;
+  box-shadow: 0 20px 46px -14px rgba(7, 65, 145, 0.20), 0 0 0 3px rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme="light"] #mainUrlInput {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] #mainUrlInput::placeholder {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] #platformDropdownBtn {
+  background: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] #platformDropdownBtn:hover {
+  background: rgba(255, 255, 255, 0.78) !important;
 }
 
 html[data-theme="light"] .pill-nav {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 12px 32px rgba(7, 65, 145, 0.18) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 10px 28px rgba(7, 65, 145, 0.12) !important;
+  backdrop-filter: blur(16px) !important;
 }
 
 html[data-theme="light"] .pill-control {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(191, 219, 254, 0.95) !important;
+  background: rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
   color: #0f172a !important;
-  box-shadow: 0 6px 16px rgba(7, 65, 145, 0.12) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
 }
 
 html[data-theme="light"] .pill-control:hover,
 html[data-theme="light"] .pill-control.active,
 html[data-theme="light"] .pill-control[aria-expanded="true"] {
-  background: #eff6ff !important;
-  border-color: #60a5fa !important;
+  background: rgba(255, 255, 255, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
   color: #0b6bcb !important;
+}
+
+/* Minimalist Hero Bottom Toolbar (both Dark & Light) */
+#mainInputCapsuleContainer .pill-control {
+  height: 27px;
+  padding: 0 9px;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+#mainInputCapsuleContainer .pill-control i,
+#mainInputCapsuleContainer .pill-control svg {
+  opacity: 0.7;
+}
+
+html:not([data-theme="light"]) #mainInputCapsuleContainer .pill-control {
+  background: rgba(15, 23, 42, 0.36);
+  border-color: rgba(147, 197, 253, 0.14);
+}
+
+html:not([data-theme="light"]) #mainInputCapsuleContainer .pill-control:hover,
+html:not([data-theme="light"]) #mainInputCapsuleContainer .pill-control.active,
+html:not([data-theme="light"]) #mainInputCapsuleContainer .pill-control[aria-expanded="true"] {
+  background: rgba(30, 41, 59, 0.58);
+  border-color: rgba(147, 197, 253, 0.28);
 }
 
 html[data-theme="light"] .btn-luxe-cta,
@@ -8056,10 +8112,11 @@ html[data-theme="light"] #workspaceConfirmOk,
 html[data-theme="light"] #confirmOkBtn,
 html[data-theme="light"] #mainActionBtn:not(:disabled),
 html[data-theme="light"] #optimizerUploadBtn:not(:disabled) {
-  background: #0b6bcb !important;
-  border-color: #0b6bcb !important;
+  background: rgba(11, 107, 203, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 20px rgba(11, 107, 203, 0.3) !important;
+  box-shadow: 0 6px 16px rgba(11, 107, 203, 0.22) !important;
 }
 
 html[data-theme="light"] #mainActionBtn:not(:disabled):hover,

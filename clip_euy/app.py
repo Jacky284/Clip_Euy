@@ -882,7 +882,7 @@ def create_progress_hook(job_id: str, finished_pct: Optional[float] = None):
 # Download engines
 def _youtube_video_format_selector(quality: str = "1080", fps: str = "auto") -> str:
     """Select the requested quality tier while preferring the highest native FPS (e.g. 60 FPS)."""
-    h = {"1080": 1080, "720": 720}.get(quality, 1080)
+    h = {"1440": 1440, "1080": 1080, "720": 720}.get(quality, 1080)
     return (
         f"bestvideo[height={h}][fps>=50]+bestaudio[format_note*=original]/"
         f"bestvideo[height={h}][fps>=50]+bestaudio/"
@@ -1387,7 +1387,7 @@ class ProcessRequest(BaseModel):
     @classmethod
     def _check_quality(cls, value: str) -> str:
         cleaned = str(value or "").strip()
-        return cleaned if cleaned in ("1080", "720") else "1080"
+        return cleaned if cleaned in ("1440", "1080", "720") else "1080"
 
     @field_validator("fps")
     @classmethod
@@ -3025,7 +3025,13 @@ def _worker_process(job_id: str, req: ProcessRequest):
                     "end_s": et_s,
                 })
 
-            trim_fmt = "720" if str(req.quality or "").strip().lower() in ("720", "720p") else "1080"
+            _trim_q = str(req.quality or "").strip().lower()
+            if _trim_q in ("1440", "1440p", "2k"):
+                trim_fmt = "1440"
+            elif _trim_q in ("720", "720p"):
+                trim_fmt = "720"
+            else:
+                trim_fmt = "1080"
             total_req_sec = sum(max(0.5, seg["end_s"] - seg["start_s"]) for seg in valid_segments)
             total_segs = len(valid_segments)
             first_seg = valid_segments[0]

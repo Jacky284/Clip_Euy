@@ -11,15 +11,15 @@ if [ -f "$SCRIPT_DIR/clip_euy/app.py" ] && [ -f "$SCRIPT_DIR/requirements.txt" ]
     [ -x "$LUNA_DIR/.venv/bin/python" ] && IS_UPDATE=1
 else
     # Run through `curl | sh`, so there is no checkout yet.
-    LUNA_DIR="${LUNA_DIR:-$HOME/Luna}"
+    LUNA_DIR="${LUNA_DIR:-$HOME/Clip Euy}"
     REF="${LUNA_REF:-main}"
     if [ -d "$LUNA_DIR/.git" ]; then
         IS_UPDATE=1
-        echo "Updating Luna in $LUNA_DIR..."
+        echo "Updating Clip Euy! in $LUNA_DIR..."
         git -C "$LUNA_DIR" pull --ff-only
     elif command -v git >/dev/null 2>&1 && [ ! -e "$LUNA_DIR/clip_euy/app.py" ]; then
         if ! git clone --branch "$REF" "$REPO_URL" "$LUNA_DIR"; then
-            echo "Could not download Luna from $REPO_URL." >&2
+            echo "Could not download Clip Euy! from $REPO_URL." >&2
             echo "If the repository is private, clone it yourself and run ./install.sh there." >&2
             exit 1
         fi
@@ -28,15 +28,15 @@ else
         # shortcut: files removed upstream stay behind on an update, switch to git if that ever matters.
         [ -f "$LUNA_DIR/clip_euy/app.py" ] && IS_UPDATE=1
         if [ "$IS_UPDATE" -eq 1 ]; then
-            echo "Updating Luna in $LUNA_DIR..."
+            echo "Updating Clip Euy! in $LUNA_DIR..."
         else
-            echo "Downloading Luna..."
+            echo "Downloading Clip Euy!..."
         fi
         mkdir -p "$LUNA_DIR"
         ARCHIVE="$(mktemp)"
         if ! curl -fsSL "$REPO_URL/archive/$REF.tar.gz" -o "$ARCHIVE" \
             || ! tar -xzf "$ARCHIVE" -C "$LUNA_DIR" --strip-components=1; then
-            echo "Could not download Luna from $REPO_URL." >&2
+            echo "Could not download Clip Euy! from $REPO_URL." >&2
             rm -f "$ARCHIVE"
             exit 1
         fi
@@ -80,27 +80,27 @@ ACTION_WORD="installation"
 [ "$IS_UPDATE" -eq 1 ] && ACTION_WORD="update"
 
 printf "\n============================================================\n"
-printf "  Luna %s complete!\n" "$ACTION_WORD"
+printf "  Clip Euy! %s complete!\n" "$ACTION_WORD"
 printf "============================================================\n"
 printf "  Location : %s\n" "$LUNA_DIR"
 printf "  Launcher : ./start.sh\n"
 printf "  Settings : .env and saved Workspace media are kept across updates.\n"
-printf "  Update   : Close Luna first, then re-run the same install command.\n"
+printf "  Update   : Close Clip Euy! first, then re-run the same install command.\n"
 printf "============================================================\n\n"
 
 if [ "${LUNA_NO_START:-}" != "1" ]; then
     SHOULD_LAUNCH=1
     if [ -t 1 ] && [ -r /dev/tty ] && [ "${LUNA_AUTO_START:-}" != "1" ]; then
-        printf "Press Enter to launch Luna now (or type n to exit): " > /dev/tty
+        printf "Press Enter to launch Clip Euy! now (or type n to exit): " > /dev/tty
         IFS= read -r REPLY < /dev/tty || REPLY=""
         case "$REPLY" in
             [nN]|[nN][oO]) SHOULD_LAUNCH=0 ;;
         esac
     fi
     if [ "$SHOULD_LAUNCH" -eq 1 ]; then
-        echo "Starting Luna..."
+        echo "Starting Clip Euy!..."
         exec ./start.sh
     else
-        echo "Launch skipped. Start Luna anytime with ./start.sh"
+        echo "Launch skipped. Start Clip Euy! anytime with ./start.sh"
     fi
 fi

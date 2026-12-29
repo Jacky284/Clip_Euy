@@ -258,7 +258,7 @@ const GUIDE_WORKFLOWS = {
           {
             tag: 'AI Clipper',
             title: 'Input URL & Framing Configuration',
-            detail: 'Open the dedicated AI Clipper tab and paste a YouTube URL. Luna validates the link, fetches quick metadata, and locks in your ratio, clip count, framing mode, and optional Moment Focus.',
+            detail: 'Open the dedicated AI Clipper tab and paste a YouTube URL. Clip Euy! validates the link, fetches quick metadata, and locks in your ratio, clip count, framing mode, and optional Moment Focus.',
             points: [
               '<strong>Target Aspect Ratio:</strong> Choose 9:16 (vertical Reels/Shorts/TikTok), 16:9, 1:1, or 3:4.',
               '<strong>Framing Modes:</strong> Pick Center Crop, Face Track (1 speaker), Dual Split (top and bottom 2 speakers, 9:16), or Gaming Split (facecam top, gameplay bottom, 9:16).',
@@ -356,7 +356,7 @@ const GUIDE_WORKFLOWS = {
             title: 'Input URL & Format Options',
             detail: 'Paste a standard YouTube or Shorts URL and choose your desired resolution and aspect ratio without configuring any AI API keys.',
             points: [
-              '<strong>Video Quality:</strong> Select 1080p or 720p. Luna automatically fetches the highest native frame rate available (60 FPS when offered, otherwise 30/24 FPS).',
+              '<strong>Video Quality:</strong> Select 2K (1440p), 1080p, or 720p. Clip Euy! automatically fetches the highest native frame rate available (60 FPS when offered, otherwise 30/24 FPS).',
               '<strong>Aspect Ratio:</strong> Keep Original to preserve native dimensions with zero re-encoding, or enforce 9:16 Vertical, 3:4 Portrait, or 1:1 Square crop.',
               '<strong>Clean Workspace Type:</strong> Create a new workspace or append only into an existing YouTube Full Video workspace (cross-type merges are blocked).',
             ],
@@ -364,7 +364,7 @@ const GUIDE_WORKFLOWS = {
           {
             tag: 'yt-dlp + FFmpeg',
             title: 'Download, Mux & Conditional Crop',
-            detail: 'Luna pulls separate best-match video and audio streams via yt-dlp + Deno runtime and merges them into a standard H.264 MP4 container.',
+            detail: 'Clip Euy! pulls separate best-match video and audio streams via yt-dlp + Deno runtime and merges them into a standard H.264 MP4 container.',
             points: [
               '<strong>Direct Stream Copy vs. Crop Re-Encode:</strong> When Original ratio is selected, muxing finishes quickly without re-encoding pixels and keeps exact native FPS.',
               '<strong>Custom Aspect Ratio:</strong> If 9:16, 3:4, or 1:1 crop is chosen, FFmpeg applies clean center framing while preserving native frame rate.',
@@ -536,7 +536,7 @@ const GUIDE_WORKFLOWS = {
           {
             tag: 'yt-dlp + FFmpeg',
             title: 'Download Source Once & Cut Every Segment',
-            detail: 'Luna downloads the source video up to 1080p locally once, then runs FFmpeg sequentially over your timestamp list for frame-accurate cuts.',
+            detail: 'Clip Euy! downloads the source video up to 2K (1440p) locally once, then runs FFmpeg sequentially over your timestamp list for frame-accurate cuts.',
             points: [
               '<strong>Precise Seeking:</strong> Trims each start-to-end range cleanly with synchronized audio and video.',
               '<strong>Optional Reframing:</strong> Applies the requested aspect ratio filter on each output segment during rendering.',
@@ -628,7 +628,7 @@ const GUIDE_WORKFLOWS = {
           {
             tag: 'yt-dlp',
             title: 'Fetch Full-Quality Reels MP4 Stream',
-            detail: 'Luna hands the validated URL to yt-dlp to pull the highest-quality MP4 video + audio stream available for that Reel.',
+            detail: 'Clip Euy! hands the validated URL to yt-dlp to pull the highest-quality MP4 video + audio stream available for that Reel.',
             points: [
               '<strong>Cookie Fallback Ready:</strong> If Instagram rate-limits or requests authentication on a session, cookies uploaded in Settings are used automatically.',
             ],
@@ -719,7 +719,7 @@ const GUIDE_WORKFLOWS = {
           {
             tag: 'yt-dlp',
             title: 'Download Clean Watermark-Free MP4',
-            detail: 'Luna extracts the source video stream directly via yt-dlp without TikTok overlay watermarks.',
+            detail: 'Clip Euy! extracts the source video stream directly via yt-dlp without TikTok overlay watermarks.',
             points: [
               '<strong>Original Fidelity:</strong> Preserves source vertical resolution and audio sync directly inside a clean MP4 container.',
             ],

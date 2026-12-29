@@ -600,15 +600,20 @@ def _normalize_target_quality(target_quality: Optional[str]) -> Optional[str]:
         return "720"
     if norm in ("1080", "1080p"):
         return "1080"
+    if norm in ("1440", "1440p", "2k"):
+        return "1440"
     return None
 
 
 def _target_vertical_dims(
     src_w: int, src_h: int, target_quality: Optional[str] = None
 ) -> Tuple[int, int]:
-    """Standardize 9:16 vertical output dimensions, respecting explicit target_quality (720 vs 1080)."""
-    if _normalize_target_quality(target_quality) == "720":
+    """Standardize 9:16 vertical output dimensions, respecting explicit target_quality (720, 1080, 1440)."""
+    q = _normalize_target_quality(target_quality)
+    if q == "720":
         return 720, 1280
+    if q == "1440" and (src_w >= 2560 or src_h >= 1440):
+        return 1440, 2560
     if src_w >= 1920 or src_h >= 1080:
         return 1080, 1920
     return 720, 1280

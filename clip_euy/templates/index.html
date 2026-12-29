@@ -8,8 +8,9 @@
   <meta name="description"
     content="Clip Euy!: AI Video Clipper & Multi-Platform Downloader. Turn long videos into 9:16 short clips ranked by an AI model." />
   <meta name="theme-color" content="#070d1f" />
-  <link rel="icon" type="image/png" href="/assets/logo-app.png" />
-  <link rel="apple-touch-icon" href="/assets/logo-app.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-app.svg" />
+  <link rel="alternate icon" type="image/png" href="/assets/logo-app.png" />
+  <link rel="apple-touch-icon" href="/assets/logo-app.svg" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -109,11 +110,11 @@
         <span class="luna-sb-icon-slot">
           <span class="luna-sb-logo-wrap">
             <svg class="clip-euy-brand-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="6" cy="6" r="3"></circle>
-              <circle cx="6" cy="18" r="3"></circle>
-              <path d="M20 4 8.12 15.88"></path>
-              <path d="M14.47 14.48 20 20"></path>
-              <path d="M8.12 8.12 12 12"></path>
+              <path d="M 16.5 5.2 A 8.4 8.4 0 1 0 16.5 18.8"></path>
+              <circle cx="8.5" cy="7.2" r="2.1"></circle>
+              <circle cx="8.5" cy="16.8" r="2.1"></circle>
+              <path d="M 10.3 8.8 L 19.2 15.6"></path>
+              <path d="M 10.3 15.2 L 19.2 8.4"></path>
             </svg>
           </span>
           <span class="luna-sb-panel-swap" aria-hidden="true">
@@ -390,6 +391,7 @@
         <div id="heroInputCapsule" class="hero-capsule rounded-full min-h-[42px] sm:min-h-[48px] pl-4 pr-1.5 py-1.5 sm:pl-[18px] sm:pr-2 sm:py-2 flex items-center gap-2.5 sm:gap-3">
           <i data-lucide="link-2" class="w-4 h-4 text-zinc-400 flex-shrink-0 ml-0.5"></i>
           <input type="text" inputmode="url" name="clip_euy_media_url" id="mainUrlInput" placeholder="Paste a YouTube link"
+            readonly onfocus="this.removeAttribute('readonly')"
             autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-dashlane-ignore="true" data-form-type="other" spellcheck="false"
             class="w-full h-7 sm:h-[30px] bg-transparent text-white placeholder-zinc-500 text-xs sm:text-[14px] font-sans focus:outline-none" />
 
@@ -466,8 +468,12 @@
 
               <!-- Quality Popover Menu -->
               <div id="qualityMenu" data-open="false"
-                class="popover-menu absolute left-0 top-full mt-1.5 w-[90px] z-50">
+                class="popover-menu absolute left-0 top-full mt-1.5 w-[104px] z-50">
                 <span class="gliding-menu-indicator pointer-events-none absolute left-[3px] right-[3px] rounded-[6px] bg-white/[0.08] z-[1]" style="opacity: 0; transition: top 220ms cubic-bezier(0.23,1,0.32,1), height 220ms cubic-bezier(0.23,1,0.32,1), opacity 150ms ease;"></span>
+                <div onclick="selectQualityFromMenu('1440', '1440p 2K')" class="quality-menu-item"
+                  data-quality="1440">
+                  <span class="quality-item-title truncate">1440p 2K</span>
+                </div>
                 <div onclick="selectQualityFromMenu('1080', '1080p FHD')" class="quality-menu-item active"
                   data-quality="1080">
                   <span class="quality-item-title truncate">1080p FHD</span>
@@ -1239,7 +1245,7 @@
                 <span>Features &amp; Modes</span>
               </button>
               <button type="button" class="docs-nav-item" role="tab" aria-selected="false" data-guide-tab="studio" onclick="switchGuideTab('studio', this)">
-                <span>Luna Studio</span>
+                <span>Clip Euy! Studio</span>
               </button>
               <button type="button" class="docs-nav-item" role="tab" aria-selected="false" data-guide-tab="setup" onclick="switchGuideTab('setup', this)">
                 <span>Setup &amp; Requirements</span>
@@ -1265,7 +1271,7 @@
         <div class="flex-1 min-w-0 w-full space-y-8 guide-docs-content" id="guideDocsContent">
           <div class="space-y-2.5 pb-5 border-b border-white/[0.08]">
             <div class="flex items-center gap-2 text-xs font-medium text-zinc-400">
-              <span class="text-zinc-300">Luna Docs</span>
+              <span class="text-zinc-300">Clip Euy! Docs</span>
               <span class="text-zinc-600">/</span>
               <span id="guideBreadcrumbCurrent" class="text-white">YouTube</span>
             </div>
@@ -1404,7 +1410,7 @@
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
             <span class="font-semibold text-white">Clip Cards &amp; Studio Entry</span>
             <p class="text-zinc-400 leading-relaxed">
-              Each rendered clip appears as an interactive card showing its virality score (0–100), timestamps, hook rationale, inline video preview, single download, full batch <code class="font-mono text-zinc-300">Download .ZIP</code> export, and one-click entry into Luna Studio.
+              Each rendered clip appears as an interactive card showing its virality score (0–100), timestamps, hook rationale, inline video preview, single download, full batch <code class="font-mono text-zinc-300">Download .ZIP</code> export, and one-click entry into Clip Euy! Studio.
             </p>
           </div>
           <div class="py-3.5 grid grid-cols-[1fr] sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
@@ -1431,7 +1437,7 @@
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
             <span class="font-semibold text-white">Dark &amp; Light Mode</span>
             <p class="text-zinc-400 leading-relaxed">
-              Toggle <strong>Dark</strong> or <strong>Light</strong> from the bottom of the Side navigation panel. In Dark mode, pick from 10 backdrops in <strong>Settings &rarr; Studio Background</strong> (including <strong>Default Dark</strong>, <strong>Lunar Waves</strong> WebGL motion, and 8 static cosmic gradients). In Light mode, Luna automatically switches to the clean Default Light backdrop while keeping your Dark preset saved.
+              Toggle <strong>Dark</strong> or <strong>Light</strong> from the bottom of the Side navigation panel. In Dark mode, pick from 10 backdrops in <strong>Settings &rarr; Studio Background</strong> (including <strong>Default Dark</strong>, <strong>Lunar Waves</strong> WebGL motion, and 8 static cosmic gradients). In Light mode, Clip Euy! automatically switches to the clean Default Light backdrop while keeping your Dark preset saved.
             </p>
           </div>
         </div>
@@ -1512,7 +1518,7 @@
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
             <span class="font-semibold text-white">Smart Export &amp; Full Render Notice</span>
             <p class="text-zinc-400 leading-relaxed">
-              All edits are non-destructive (<code class="font-mono text-zinc-300">studio_state.json</code>) and never overwrite your source file. Trims, multi-block cuts, background music, and Smart Audio use instant lossless stream copy (<code class="font-mono text-zinc-300">&lt;5s</code>). When pixel-level edits are active (<strong>Adjust</strong>, <strong>Aspect Ratio Crop</strong>, <strong>Speed / Curve</strong>, or <strong>Subtitles</strong> in AI Clipper), Luna shows a feature-specific confirmation notice listing exactly which edits require full frame re-encoding, then accelerates rendering with GPU hardware encoding (NVENC / AMF / QSV / VideoToolbox) and parallel chunk processing while preserving original quality.
+              All edits are non-destructive (<code class="font-mono text-zinc-300">studio_state.json</code>) and never overwrite your source file. Trims, multi-block cuts, background music, and Smart Audio use instant lossless stream copy (<code class="font-mono text-zinc-300">&lt;5s</code>). When pixel-level edits are active (<strong>Adjust</strong>, <strong>Aspect Ratio Crop</strong>, <strong>Speed / Curve</strong>, or <strong>Subtitles</strong> in AI Clipper), Clip Euy! shows a feature-specific confirmation notice listing exactly which edits require full frame re-encoding, then accelerates rendering with GPU hardware encoding (NVENC / AMF / QSV / VideoToolbox) and parallel chunk processing while preserving original quality.
             </p>
           </div>
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
@@ -1624,7 +1630,7 @@
             <span class="text-zinc-400 font-mono text-[11px]">System Status / cookies.txt</span>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            If YouTube prompts sign-in verification or 403 throttling on restricted videos, export your browser cookies via <em>Get cookies.txt LOCALLY</em> and click <strong>Change</strong> next to Cookies YouTube under <strong>Settings &rarr; System Status</strong> (or place <code class="font-mono text-zinc-300">cookies.txt</code> in the Luna root folder).
+            If YouTube prompts sign-in verification or 403 throttling on restricted videos, export your browser cookies via <em>Get cookies.txt LOCALLY</em> and click <strong>Change</strong> next to Cookies YouTube under <strong>Settings &rarr; System Status</strong> (or place <code class="font-mono text-zinc-300">cookies.txt</code> in the Clip Euy! root folder).
           </p>
         </div>
 
@@ -1635,7 +1641,7 @@
             <span class="text-zinc-400 font-mono text-[11px]">Settings &rarr; Updates</span>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            When Luna Studio re-encodes video frames, it automatically probes available hardware encoders (<code class="font-mono text-zinc-300">h264_nvenc</code>, <code class="font-mono text-zinc-300">h264_amf</code>, <code class="font-mono text-zinc-300">h264_qsv</code>, or <code class="font-mono text-zinc-300">h264_videotoolbox</code>) and falls back smoothly to multi-threaded <code class="font-mono text-zinc-300">libx264</code>. Keep Luna updated anytime via <strong>Settings &rarr; Updates &rarr; Check for Updates</strong> without overwriting your <code class="font-mono text-zinc-300">.env</code>, cookies, or Workspace media.
+            When Clip Euy! Studio re-encodes video frames, it automatically probes available hardware encoders (<code class="font-mono text-zinc-300">h264_nvenc</code>, <code class="font-mono text-zinc-300">h264_amf</code>, <code class="font-mono text-zinc-300">h264_qsv</code>, or <code class="font-mono text-zinc-300">h264_videotoolbox</code>) and falls back smoothly to multi-threaded <code class="font-mono text-zinc-300">libx264</code>. Keep Clip Euy! updated anytime via <strong>Settings &rarr; Updates &rarr; Check for Updates</strong> without overwriting your <code class="font-mono text-zinc-300">.env</code>, cookies, or Workspace media.
           </p>
         </div>
 
@@ -1665,7 +1671,7 @@
             </button>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            <code class="font-mono text-zinc-300">faster-whisper</code> is omitted from the default installer to keep downloads lightweight. Install <code class="font-mono text-zinc-300">requirements-whisper.txt</code> inside your <code class="font-mono text-zinc-300">.venv</code> to enable offline transcription, <code class="font-mono text-zinc-300">requirements-signals.txt</code> to read on-screen donation alerts with RapidOCR on finished livestream VODs, or <code class="font-mono text-zinc-300">requirements-mcp.txt</code> to expose Luna tools via <code class="font-mono text-zinc-300">clip_euy/mcp_server.py</code>.
+            <code class="font-mono text-zinc-300">faster-whisper</code> is omitted from the default installer to keep downloads lightweight. Install <code class="font-mono text-zinc-300">requirements-whisper.txt</code> inside your <code class="font-mono text-zinc-300">.venv</code> to enable offline transcription, <code class="font-mono text-zinc-300">requirements-signals.txt</code> to read on-screen donation alerts with RapidOCR on finished livestream VODs, or <code class="font-mono text-zinc-300">requirements-mcp.txt</code> to expose Clip Euy! tools via <code class="font-mono text-zinc-300">clip_euy/mcp_server.py</code>.
           </p>
         </div>
 
@@ -1687,6 +1693,7 @@
         <div class="pl-12 text-zinc-300">│       └── short_01.mp4 <span class="text-zinc-500">// Generated clip #2</span></div>
         <div class="pl-4 text-zinc-300">├── 02-YouTube-Full\ <span class="text-zinc-500">// Full YouTube videos, Trimmer batches &amp; Studio *_edited.mp4</span></div>
         <div class="pl-4 text-zinc-300">├── 03-Instagram-Reels\ <span class="text-zinc-500">// Instagram Reels videos</span></div>
+        <div class="pl-4 text-zinc-300">├── 03-Optimize\ <span class="text-zinc-500">// Optimizer rendered videos</span></div>
         <div class="pl-4 text-zinc-300">├── 04-TikTok-Clean\ <span class="text-zinc-500">// TikTok videos without a watermark</span></div>
         <div class="pl-4 text-zinc-300">├── 05-Audio-MP3\ <span class="text-zinc-500">// 320 kbps Audio MP3 workspaces</span></div>
         <div class="pl-4 text-zinc-300">└── 06-Kick\ <span class="text-zinc-500">// Kick clips and VODs</span></div>
@@ -1702,7 +1709,7 @@
         </div>
 
         <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
-          <span class="font-semibold text-white">Open in Luna Studio</span>
+          <span class="font-semibold text-white">Open in Clip Euy! Studio</span>
           <p class="text-zinc-400 leading-relaxed">
             Launch <strong>Full Video Studio</strong> directly from YouTube Full Video, Video Trimmer, Kick, Instagram Reels, or TikTok MP4 workspaces, or <strong>AI Clipper Studio</strong> from AI Short Clips. Clicking <strong>Export</strong> saves a new <code class="font-mono text-zinc-300">*_edited.mp4</code> right inside the same workspace while leaving your original source file untouched.
           </p>
@@ -1711,7 +1718,7 @@
         <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 text-xs">
           <span class="font-semibold text-white">Rename Workspace</span>
           <p class="text-zinc-400 leading-relaxed">
-            Use the three-dot menu on any workspace card to rename it inside <code class="font-mono text-zinc-300">meta.json</code>, open it in Luna Studio, or select items for bulk actions without breaking file links.
+            Use the three-dot menu on any workspace card to rename it inside <code class="font-mono text-zinc-300">meta.json</code>, open it in Clip Euy! Studio, or select items for bulk actions without breaking file links.
           </p>
         </div>
 
@@ -1753,7 +1760,7 @@
             </svg>
           </div>
           <p class="text-xs text-zinc-400 mt-2 hidden leading-relaxed">
-            Luna checks that the link uses <code class="font-mono text-zinc-300">http://</code> or <code class="font-mono text-zinc-300">https://</code>, resolves to a public host, and comes from YouTube, Kick, Instagram, or TikTok. Check the link and try again.
+            Clip Euy! checks that the link uses <code class="font-mono text-zinc-300">http://</code> or <code class="font-mono text-zinc-300">https://</code>, resolves to a public host, and comes from YouTube, Kick, Instagram, or TikTok. Check the link and try again.
           </p>
         </div>
 
@@ -1765,7 +1772,7 @@
             </svg>
           </div>
           <p class="text-xs text-zinc-400 mt-2 hidden leading-relaxed">
-            If the <code class="font-mono text-zinc-300">D:\</code> drive is unavailable (or on macOS/Linux/Docker), Luna automatically uses the local <code class="font-mono text-zinc-300">output/</code> folder. You can move and migrate files anytime using Move Folder in Settings.
+            If the <code class="font-mono text-zinc-300">D:\</code> drive is unavailable (or on macOS/Linux/Docker), Clip Euy! automatically uses the local <code class="font-mono text-zinc-300">output/</code> folder. You can move and migrate files anytime using Move Folder in Settings.
           </p>
         </div>
 
@@ -1777,7 +1784,7 @@
             </svg>
           </div>
           <p class="text-xs text-zinc-400 mt-2 hidden leading-relaxed">
-            This happens when YouTube blocks an IP or requests account verification. Export your YouTube cookies with <em>Get cookies.txt LOCALLY</em> and upload the file directly in Settings (or save it as <code class="font-mono text-zinc-300">cookies.txt</code> in the Luna root folder).
+            This happens when YouTube blocks an IP or requests account verification. Export your YouTube cookies with <em>Get cookies.txt LOCALLY</em> and upload the file directly in Settings (or save it as <code class="font-mono text-zinc-300">cookies.txt</code> in the Clip Euy! root folder).
           </p>
         </div>
 
@@ -1825,7 +1832,7 @@
             </svg>
           </div>
           <p class="text-xs text-zinc-400 mt-2 hidden leading-relaxed">
-            Luna enforces strict workspace type isolation so Full Video, Video Trimmer, Audio MP3, Kick, Instagram Reels, TikTok, and AI Clipper libraries stay cleanly separated and open in the right Studio mode. AI Short Clips always requires a new workspace name so each clipping run keeps its own Clipper Canvas, source metadata, and transcripts.
+            Clip Euy! enforces strict workspace type isolation so Full Video, Video Trimmer, Audio MP3, Kick, Instagram Reels, TikTok, and AI Clipper libraries stay cleanly separated and open in the right Studio mode. AI Short Clips always requires a new workspace name so each clipping run keeps its own Clipper Canvas, source metadata, and transcripts.
           </p>
         </div>
 
@@ -2293,9 +2300,9 @@
                     <div class="luna-setting-control-main">
                       <div class="t-input-wrap" id="wrapGemini">
                         <div class="t-input">
-                          <input type="password" id="inputGemini" value="" oninput="providerKeyInputChanged('gemini')"
+                          <input type="text" id="inputGemini" value="" autocomplete="off" oninput="providerKeyInputChanged('gemini')"
                             placeholder="Enter your Gemini API key..."
-                            class="w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
+                            class="secret-masked w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
                           <button type="button" onclick="toggleSecret('inputGemini', 'iconGeminiEye')"
                             class="p-2 text-zinc-400 hover:text-white transition cursor-pointer shrink-0"
                             aria-label="Show / Hide">
@@ -2373,9 +2380,9 @@
                     <div class="luna-setting-control-main">
                       <div class="t-input-wrap" id="wrapGroq">
                         <div class="t-input">
-                          <input type="password" id="inputGroq" value="" oninput="providerKeyInputChanged('groq')"
+                          <input type="text" id="inputGroq" value="" autocomplete="off" oninput="providerKeyInputChanged('groq')"
                             placeholder="Enter your Groq API key..."
-                            class="w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
+                            class="secret-masked w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
                           <button type="button" onclick="toggleSecret('inputGroq', 'iconGroqEye')"
                             class="p-2 text-zinc-400 hover:text-white transition cursor-pointer shrink-0"
                             aria-label="Show / Hide">
@@ -2453,9 +2460,9 @@
                     <div class="luna-setting-control-main">
                       <div class="t-input-wrap" id="wrapElevenlabs">
                         <div class="t-input">
-                          <input type="password" id="inputElevenlabs" value="" oninput="providerKeyInputChanged('elevenlabs')"
+                          <input type="text" id="inputElevenlabs" value="" autocomplete="off" oninput="providerKeyInputChanged('elevenlabs')"
                             placeholder="Enter your ElevenLabs API key..."
-                            class="w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
+                            class="secret-masked w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
                           <button type="button" onclick="toggleSecret('inputElevenlabs', 'iconElevenlabsEye')"
                             class="p-2 text-zinc-400 hover:text-white transition cursor-pointer shrink-0"
                             aria-label="Show / Hide">
@@ -2568,9 +2575,9 @@
                     <div class="luna-setting-control-main">
                       <div class="t-input-wrap" id="wrapOpenai">
                         <div class="t-input">
-                          <input type="password" id="inputOpenai" onchange="loadOpenaiModels()" oninput="providerKeyInputChanged('openai')" value=""
+                          <input type="text" id="inputOpenai" onchange="loadOpenaiModels()" autocomplete="off" oninput="providerKeyInputChanged('openai')" value=""
                             placeholder="Enter your API key..."
-                            class="w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
+                            class="secret-masked w-full h-full bg-transparent px-3 text-xs font-mono text-white placeholder-zinc-500 disabled:opacity-100 disabled:cursor-default outline-none" />
                           <button type="button" onclick="toggleSecret('inputOpenai', 'iconOpenaiEye')"
                             class="p-2 text-zinc-400 hover:text-white transition cursor-pointer shrink-0"
                             aria-label="Show / Hide">
